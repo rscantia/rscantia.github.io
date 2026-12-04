@@ -221,20 +221,40 @@ header.nav.scrolled{box-shadow:0 10px 30px -20px rgba(14,47,77,.4)}
 .empty{text-align:center;padding:2rem 1rem;color:var(--muted);background:var(--sky-soft);border-radius:16px}
 .empty b{display:block;color:var(--navy);margin-bottom:.3rem}
 
-/* janji */
-.janji{padding-top:0}
-.janji-box{display:grid;grid-template-columns:.9fr 1.1fr;border-radius:32px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
-.janji-info{padding:3rem;background:linear-gradient(150deg,var(--sky-2),var(--sky) 55%,#7cc6ee);color:#eaf6fd}
-.janji-info ul{list-style:none;margin-top:1.4rem;display:grid;gap:.6rem;font-weight:600}
-.form{padding:2.6rem;display:grid;gap:1rem}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.form label{display:grid;gap:.4rem;font-weight:700;font-size:.86rem;color:var(--navy)}
-.form label small{font-weight:500;color:var(--muted)}
-.form input,.form select,.form textarea{font:inherit;font-size:.95rem;padding:.8rem .95rem;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%;transition:.2s}
-.form input:focus,.form select:focus,.form textarea:focus{outline:0;border-color:var(--sky);background:#fff;box-shadow:0 0 0 4px var(--sky-soft)}
-.form .bad{border-color:var(--pink)!important}
-.err{color:var(--pink-2);font-size:.88rem;font-weight:600;min-height:1em}
-.fine{font-size:.78rem;color:var(--muted);text-align:center}
+/* mobile jkn */
+.jkn{padding-top:0}
+.jkn-box{display:grid;grid-template-columns:.85fr 1.15fr;border-radius:32px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.jkn-art{padding:3rem 2rem;background:linear-gradient(155deg,var(--sky-2),var(--sky) 55%,#8fd0f2);color:#eaf6fd;display:flex;flex-direction:column;gap:1.6rem;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.jkn-art::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.12);top:-120px;right:-120px}
+.jkn-art h2{color:#fff;margin:0;font-size:clamp(1.6rem,3vw,2.2rem)}
+.phone{width:190px;aspect-ratio:9/18;border-radius:30px;background:#0e2f4d;padding:9px;box-shadow:0 30px 50px -20px rgba(0,0,0,.45);position:relative;z-index:1;animation:bob 5s ease-in-out infinite}
+.phone .scr{height:100%;border-radius:22px;background:#fff;padding:.9rem .7rem;display:flex;flex-direction:column;gap:.5rem;text-align:left;color:var(--ink)}
+.phone .bar{height:6px;width:40%;border-radius:4px;background:var(--line);margin:0 auto .4rem}
+.phone .hd{font-size:.68rem;font-weight:800;color:var(--navy)}
+.phone .it{font-size:.6rem;padding:.45rem .55rem;border-radius:9px;background:var(--sky-soft);color:var(--sky-2);font-weight:700;display:flex;justify-content:space-between}
+.phone .it.pk{background:var(--pink-soft);color:var(--pink-2)}
+.phone .ok{margin-top:auto;font-size:.62rem;font-weight:800;text-align:center;padding:.55rem;border-radius:10px;background:var(--pink);color:#fff}
+.store{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;position:relative;z-index:1}
+.store a{display:flex;align-items:center;gap:.5rem;background:var(--navy);color:#fff;padding:.6rem 1rem;border-radius:12px;font-weight:700;font-size:.85rem;transition:.2s}
+.store a:hover{transform:translateY(-2px);background:#082036}
+.jkn-body{padding:2.8rem}
+.jsteps{list-style:none;display:grid;gap:.75rem;margin:1.4rem 0;counter-reset:j}
+.jsteps li{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start;padding:.85rem 1rem;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.jsteps li::before{counter-increment:j;content:counter(j);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--sky);color:#fff;font-weight:800;font-size:.85rem}
+.jsteps li:nth-child(even)::before{background:var(--pink)}
+.jsteps b{color:var(--navy)}
+.jsteps span{display:block;color:var(--muted);font-size:.9rem}
+.syarat{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.syarat div{padding:1rem 1.1rem;border-radius:14px;font-size:.9rem}
+.syarat .a{background:var(--sky-soft)}.syarat .b{background:var(--pink-soft)}
+.syarat b{display:block;color:var(--navy);margin-bottom:.25rem}
+
+/* profil */
+.profil{margin-top:2.4rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.pf{padding:1rem 1.1rem;border:1px solid var(--line);border-radius:16px;background:#fff}
+.pf small{display:block;color:var(--muted);font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.pf b{color:var(--navy);font-size:.98rem;line-height:1.35;display:block;margin-top:.2rem}
+.pf.wide{grid-column:span 2}
 
 /* info sehat */
 .art-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
@@ -323,13 +343,17 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
   .steps-grid{grid-template-columns:1fr 1fr;row-gap:2.2rem}
   .steps-grid::before{display:none}
   footer .grid{grid-template-columns:1fr 1fr}
-  .janji-box{grid-template-columns:1fr}
+  .jkn-box{grid-template-columns:1fr}
+  .profil{grid-template-columns:repeat(2,1fr)}
   .art-grid{grid-template-columns:1fr 1fr}
   section{padding:80px 0}
 }
 @media (max-width:600px){
   .svc-grid,.doc-grid,.facil,.art-grid,.row2{grid-template-columns:1fr}
-  .janji-info,.form{padding:1.8rem}
+  .jkn-art,.jkn-body{padding:1.8rem 1.3rem}
+  .syarat{grid-template-columns:1fr}
+  .pf.wide{grid-column:auto}
+  .profil{grid-template-columns:1fr 1fr}
   .srow{grid-template-columns:1fr auto}.srow .dr{grid-column:1/-1;order:3}
   .quick .grid{grid-template-columns:1fr 1fr;gap:.7rem}
   .qc{padding:1.1rem}.qc span{display:none}
@@ -338,6 +362,34 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
   .sos .box{padding:2rem}
   footer .grid{grid-template-columns:1fr}
   .fab span{display:none}.fab{padding:.95rem}
+}
+.menu a{white-space:nowrap}
+@media (max-width:1180px){
+  .menu{position:fixed;inset:76px 0 auto 0;background:#fff;flex-direction:column;padding:1.5rem 5vw 2rem;gap:1.1rem;border-bottom:1px solid var(--line);transform:translateY(-140%);transition:transform .35s,visibility .35s;visibility:hidden;z-index:-1;box-shadow:var(--shadow)}
+  .menu.open{transform:none;visibility:visible}
+  .burger{display:block}
+  .nav .btn{display:inline-flex;margin-left:auto;margin-right:.5rem;padding:.7rem 1.1rem}
+}
+@media (max-width:560px){.nav .btn{display:none}}
+@media (max-width:420px){
+  .hero{padding:48px 0 110px}
+  .hero h1{font-size:2.15rem}
+  .hero p.lead{font-size:1rem}
+  .hero .actions .btn{width:100%;justify-content:center}
+  .trust{gap:.8rem 1.2rem}
+  .float{padding:.55rem .7rem;gap:.5rem;font-size:.72rem;border-radius:12px}
+  .float b{font-size:.8rem}.float .ic{width:30px;height:30px;font-size:.9rem;border-radius:9px}
+  .f1{top:2%;left:0}.f2{bottom:22%;left:0}.f3{bottom:2%;right:0}
+  h2{font-size:1.7rem}
+  .stat{padding:1.4rem .6rem}
+  .profil{grid-template-columns:1fr}
+  .phone{width:165px}
+  .jsteps li{padding:.75rem .8rem;gap:.7rem}
+  .sched{padding:1.1rem}
+  .about-card{padding:1.8rem}
+  .bring{flex-direction:column;text-align:center}
+  .bring span{text-align:center!important}
+  .wrap{width:min(1180px,90vw)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
@@ -361,9 +413,9 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
   </a>
   <nav class="menu" id="menu">
     <a href="#tentang">Tentang</a><a href="#layanan">Layanan</a><a href="#rawat-inap">Rawat Inap</a>
-    <a href="#dokter">Dokter</a><a href="#alur">Alur Berobat</a><a href="#info">Info Sehat</a><a href="#kontak">Kontak</a>
+    <a href="#dokter">Dokter</a><a href="#alur">Alur Berobat</a><a href="#jkn">Mobile JKN</a><a href="#info">Info Sehat</a><a href="#kontak">Kontak</a>
   </nav>
-  <a href="#janji" class="btn btn-sky">🗓️ Buat Janji</a>
+  <a href="#jkn" class="btn btn-sky">📱 Daftar Poli</a>
   <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
 </div></header>
 
@@ -376,11 +428,12 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
       <p class="lead">RS Cantia Tompasobaru melayani masyarakat Minahasa Selatan dengan IGD 24 jam, dokter spesialis, dan perawatan intensif untuk dewasa, bayi, dan anak — tanpa harus jauh ke kota.</p>
       <div class="actions">
         <a href="tel:04302424453" class="btn btn-pink">🚑 Gawat Darurat 24 Jam</a>
-        <a href="#dokter" class="btn btn-line">Lihat Dokter Spesialis →</a>
+        <a href="#jkn" class="btn btn-line">📱 Daftar Poli via Mobile JKN</a>
       </div>
       <div class="trust">
         <div><i>🏥</i>Rumah Sakit Umum</div>
         <div><i>✝️</i>Berlandaskan kasih</div>
+        <div><i>💳</i>Melayani peserta BPJS</div>
         <div><i>📍</i>Pinaesaan, Tompasobaru</div>
       </div>
     </div>
@@ -417,7 +470,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
 <section class="quick"><div class="wrap"><div class="grid">
   <a href="tel:04302424453" class="qc em reveal"><div class="ic">🚨</div><b>Darurat</b><span>Hubungi IGD &amp; ambulans 24 jam.</span><div class="go">Telepon sekarang →</div></a>
   <a href="#dokter" class="qc reveal"><div class="ic">🩺</div><b>Dokter Spesialis</b><span>Kenali tim dokter kami.</span><div class="go">Lihat →</div></a>
-  <a href="#alur" class="qc reveal"><div class="ic">📋</div><b>Alur Berobat</b><span>Langkah mudah rawat jalan.</span><div class="go">Pelajari →</div></a>
+  <a href="#jkn" class="qc reveal"><div class="ic">📱</div><b>Mobile JKN</b><span>Ambil antrean poli dari HP.</span><div class="go">Caranya →</div></a>
   <a href="#kontak" class="qc reveal"><div class="ic">📍</div><b>Lokasi</b><span>Petunjuk arah ke rumah sakit.</span><div class="go">Buka peta →</div></a>
 </div></div></section>
 
@@ -425,9 +478,9 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
 <section class="stats" style="padding-bottom:0"><div class="wrap center">
   <span class="chip blue">RS Cantia dalam angka</span>
   <div class="grid">
-    <div class="stat reveal"><b data-count="60">0</b><span>Tempat tidur</span></div>
-    <div class="stat reveal"><b data-count="11">0</b><span>Dokter spesialis</span></div>
-    <div class="stat reveal"><b data-count="12">0</b><span>Jenis layanan</span></div>
+    <div class="stat reveal"><b data-count="60">60</b><span>Tempat tidur</span></div>
+    <div class="stat reveal"><b data-count="11">11</b><span>Dokter spesialis</span></div>
+    <div class="stat reveal"><b data-count="12">12</b><span>Jenis layanan</span></div>
     <div class="stat reveal"><b>24/7</b><span>IGD &amp; ambulans</span></div>
   </div>
 </div></section>
@@ -454,6 +507,27 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
         </ol>
       </div>
     </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="svc-head" style="margin-bottom:0">
+    <div><span class="chip">Profil Rumah Sakit</span><h2>Data singkat RS Cantia</h2></div>
+    <p class="lead" style="max-width:42ch">Sesuai data Sistem Informasi Rumah Sakit (SIRS) Kementerian Kesehatan.</p>
+  </div>
+  <div class="profil">
+    <div class="pf reveal"><small>Jenis</small><b>Rumah Sakit Umum</b></div>
+    <div class="pf reveal"><small>Kelas</small><b>Kelas D</b></div>
+    <div class="pf reveal"><small>Kode RS</small><b>7105084</b></div>
+    <div class="pf reveal"><small>Status</small><b>Swasta, Non BLU/BLUD</b></div>
+    <div class="pf wide reveal"><small>Direktur</small><b>dr. Gerald Anthon Aror, M.AB</b></div>
+    <div class="pf wide reveal"><small>Kepemilikan</small><b>Organisasi Katolik · PT Ratna Timur Tumarendem</b></div>
+    <div class="pf reveal"><small>Luas lahan</small><b>8.800 m²</b></div>
+    <div class="pf reveal"><small>Luas bangunan</small><b>1.723 m²</b></div>
+    <div class="pf reveal"><small>Dokter umum</small><b>6 dokter</b></div>
+    <div class="pf reveal"><small>Dokter spesialis</small><b>11 dokter · 9 bidang</b></div>
+    <div class="pf wide reveal"><small>Ruang perawatan intensif</small><b>ICU · HCU · NICU · PICU · Isolasi</b></div>
+    <div class="pf wide reveal"><small>Penjaminan</small><b>Umum &amp; peserta BPJS Kesehatan (antrean via Mobile JKN)</b></div>
   </div>
 </div></section>
 
@@ -541,7 +615,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
     </div>
     <div id="schedBody"></div>
   </div>
-  <div class="note"><span>Jadwal praktik dapat berubah sewaktu-waktu. Konfirmasi ke pendaftaran sebelum berkunjung.</span><a href="#janji" class="btn btn-pink" style="padding:.7rem 1.2rem">Buat Janji →</a></div>
+  <div class="note"><span>Jadwal praktik dapat berubah sewaktu-waktu. Konfirmasi ke pendaftaran sebelum berkunjung.</span><a href="#jkn" class="btn btn-pink" style="padding:.7rem 1.2rem">Daftar via Mobile JKN →</a></div>
 </div></section>
 
 <!-- STEPS -->
@@ -550,45 +624,50 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
   <h2>Berobat rawat jalan dalam <em class="hl">4 langkah</em></h2>
   <p class="lead">Proses sederhana agar Anda bisa segera ditangani.</p>
   <div class="steps-grid">
-    <div class="step reveal"><div class="num">1</div><b>Pendaftaran</b><span>Datang ke loket pendaftaran dan tunjukkan identitas.</span></div>
+    <div class="step reveal"><div class="num">1</div><b>Pendaftaran</b><span>Peserta BPJS daftar via Mobile JKN, pasien umum di loket pendaftaran.</span></div>
     <div class="step reveal"><div class="num">2</div><b>Pemeriksaan</b><span>Tunggu panggilan di poliklinik dan diperiksa dokter.</span></div>
     <div class="step reveal"><div class="num">3</div><b>Penunjang</b><span>Bila perlu, lakukan pemeriksaan laboratorium atau radiologi.</span></div>
     <div class="step reveal"><div class="num">4</div><b>Farmasi &amp; Kasir</b><span>Selesaikan administrasi lalu ambil obat di farmasi.</span></div>
   </div>
-  <div class="bring reveal"><span style="font-size:1.6rem">🪪</span><span style="text-align:left"><b>Jangan lupa bawa:</b> KTP / Kartu Keluarga, kartu penjamin atau asuransi bila ada, serta surat rujukan dan hasil pemeriksaan sebelumnya.</span></div>
+  <div class="bring reveal"><span style="font-size:1.6rem">🪪</span><span style="text-align:left"><b>Jangan lupa bawa:</b> KTP / Kartu Keluarga, kartu JKN-KIS (bisa digital di Mobile JKN), kode booking antrean, surat rujukan FKTP atau surat kontrol, serta hasil pemeriksaan sebelumnya.</span></div>
 </div></section>
 
-<!-- JANJI -->
-<section class="janji" id="janji"><div class="wrap">
-  <div class="janji-box">
-    <div class="janji-info">
-      <span class="chip" style="background:rgba(255,255,255,.2);color:#fff">Buat Janji</span>
-      <h2 style="color:#fff">Daftar poliklinik lebih mudah lewat WhatsApp</h2>
-      <p>Isi formulir singkat ini. Pesan pendaftaran akan otomatis tersusun dan terkirim ke WhatsApp bagian pendaftaran kami untuk dikonfirmasi.</p>
-      <ul>
-        <li>✔️ Tanpa antre di loket untuk bertanya</li>
-        <li>✔️ Petugas akan mengonfirmasi jadwal dokter</li>
-        <li>✔️ Untuk kondisi darurat, langsung ke IGD</li>
-      </ul>
+<!-- MOBILE JKN -->
+<section class="jkn" id="jkn"><div class="wrap">
+  <div class="jkn-box reveal">
+    <div class="jkn-art">
+      <span class="chip" style="background:rgba(255,255,255,.2);color:#fff">Peserta BPJS Kesehatan</span>
+      <h2>Daftar poli dari rumah lewat Mobile JKN</h2>
+      <div class="phone" aria-hidden="true"><div class="scr">
+        <div class="bar"></div>
+        <div class="hd">Pendaftaran Pelayanan</div>
+        <div class="it"><span>Faskes</span><span>RS Cantia</span></div>
+        <div class="it pk"><span>Poli</span><span>Penyakit Dalam</span></div>
+        <div class="it"><span>Tanggal</span><span>Senin</span></div>
+        <div class="it pk"><span>Antrean</span><span>A-012</span></div>
+        <div class="ok">✓ Kode booking didapat</div>
+      </div></div>
+      <div class="store">
+        <a href="https://play.google.com/store/apps/details?id=app.bpjs.mobile" target="_blank" rel="noopener"><svg width="14" height="15" viewBox="0 0 24 26" aria-hidden="true"><path d="M1 1l12 12L1 25z" fill="#3aa6e0"/><path d="M1 1l16 9-4 3z" fill="#7fd0a0"/><path d="M1 25l16-9-4-3z" fill="#ee6f9e"/><path d="M17 10l5 3-5 3-4-3z" fill="#f9c74f"/></svg>Google Play</a>
+        <a href="https://apps.apple.com/id/app/mobile-jkn/id1237601115" target="_blank" rel="noopener"><svg width="14" height="16" viewBox="0 0 384 512" fill="#fff" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>App Store</a>
+      </div>
     </div>
-    <form class="form" id="formJanji" novalidate>
-      <div class="row2">
-        <label>Nama pasien<input name="nama" required placeholder="Nama lengkap"></label>
-        <label>Tanggal lahir<input name="lahir" type="date" required></label>
+    <div class="jkn-body">
+      <span class="chip blue">Antrean Online</span>
+      <h2 style="font-size:clamp(1.5rem,2.6vw,2rem)">Tanpa antre lama di loket</h2>
+      <p class="lead" style="font-size:.98rem">Peserta BPJS Kesehatan dapat mengambil nomor antrean poliklinik RS Cantia Tompasobaru melalui aplikasi <b>Mobile JKN</b>.</p>
+      <ol class="jsteps">
+        <li><div><b>Buka Mobile JKN &amp; login</b><span>Unduh aplikasi resmi di Google Play / App Store.</span></div></li>
+        <li><div><b>Pilih menu “Pendaftaran Pelayanan (Antrean)”</b><span>Lalu pilih peserta yang akan berobat.</span></div></li>
+        <li><div><b>Pilih Faskes Rujukan Tingkat Lanjut</b><span>Pilih rujukan atau surat kontrol yang masih berlaku.</span></div></li>
+        <li><div><b>Pilih RS Cantia Tompasobaru, poli, dokter &amp; tanggal</b><span>Sesuai jadwal praktik dan kuota yang tersedia.</span></div></li>
+        <li><div><b>Simpan kode booking &amp; nomor antrean</b><span>Datang sesuai jadwal, lalu tunjukkan di loket pendaftaran.</span></div></li>
+      </ol>
+      <div class="syarat">
+        <div class="a"><b>📋 Syarat</b>Kepesertaan JKN aktif dan memiliki rujukan dari FKTP (Puskesmas/klinik) atau surat kontrol.</div>
+        <div class="b"><b>🧾 Pasien umum</b>Silakan mendaftar langsung di loket pendaftaran rumah sakit pada jam pelayanan poliklinik.</div>
       </div>
-      <div class="row2">
-        <label>No. HP / WhatsApp<input name="hp" type="tel" required placeholder="08xxxxxxxxxx" inputmode="tel"></label>
-        <label>Penjamin<select name="penjamin"><option>Umum / Pribadi</option><option>BPJS Kesehatan</option><option>Asuransi lain</option></select></label>
-      </div>
-      <div class="row2">
-        <label>Poliklinik tujuan<select name="poli" required id="poliSel"><option value="">Pilih poliklinik</option></select></label>
-        <label>Tanggal kunjungan<input name="tgl" type="date" required id="tglKunjungan"></label>
-      </div>
-      <label>Keluhan singkat <small>(opsional)</small><textarea name="keluhan" rows="3" placeholder="Contoh: kontrol tekanan darah"></textarea></label>
-      <p class="err" id="errJanji"></p>
-      <button class="btn btn-pink" type="submit" style="width:100%;justify-content:center">💬 Kirim via WhatsApp</button>
-      <p class="fine">Data Anda hanya dikirim ke WhatsApp rumah sakit dan tidak disimpan di website ini.</p>
-    </form>
+    </div>
   </div>
 </div></section>
 
@@ -631,7 +710,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
   <div>
     <div class="acc"><button>Apakah IGD buka 24 jam? <i>+</i></button><div class="ans"><p>Ya. Instalasi Gawat Darurat dan layanan ambulans siap melayani 24 jam setiap hari, termasuk hari libur.</p></div></div>
     <div class="acc"><button>Bagaimana cara mengetahui jadwal dokter spesialis? <i>+</i></button><div class="ans"><p>Jadwal praktik dapat berubah sewaktu-waktu. Silakan hubungi bagian pendaftaran melalui telepon atau datang langsung untuk jadwal terbaru.</p></div></div>
-    <div class="acc"><button>Apakah menerima BPJS atau asuransi? <i>+</i></button><div class="ans"><p>Untuk informasi penjaminan BPJS Kesehatan maupun asuransi swasta, silakan tanyakan ke bagian pendaftaran sebelum berobat.</p></div></div>
+    <div class="acc"><button>Bagaimana cara daftar poli dengan BPJS? <i>+</i></button><div class="ans"><p>Peserta BPJS Kesehatan dapat mengambil antrean poliklinik melalui aplikasi Mobile JKN, menu Pendaftaran Pelayanan (Antrean), dengan rujukan dari FKTP atau surat kontrol yang berlaku. Untuk asuransi swasta, silakan tanyakan ke loket pendaftaran.</p></div></div>
     <div class="acc"><button>Apa saja ruang perawatan intensif yang tersedia? <i>+</i></button><div class="ans"><p>Tersedia ICU (dengan dan tanpa ventilator), HCU, NICU untuk bayi baru lahir, dan PICU untuk anak.</p></div></div>
     <div class="acc"><button>Kapan jam besuk pasien rawat inap? <i>+</i></button><div class="ans"><p>Silakan konfirmasi jam besuk ke bagian informasi rumah sakit agar kenyamanan dan keselamatan pasien tetap terjaga.</p></div></div>
   </div>
@@ -687,7 +766,6 @@ const C = null;
 const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const HARI = ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
 const POLI = ['Poli Umum','Poli Gigi & Mulut','Poli Penyakit Dalam','Poli Kebidanan & Kandungan','Poli Anak','Poli Bedah','Poli Mata','Poli THT-KL','Poli Saraf'];
-// Nomor WhatsApp pendaftaran ada di waPendaftaran (format 62..., pastikan aktif di WhatsApp).
 const DEF = { waPendaftaran:'6282194290720', telepon:'(0430) 2424453', hp:'0821-9429-0720', email:'rscantia2014@gmail.com' };
 /* ================================================================ */
 let SET = { ...DEF }, jadwalLoaded = false;
@@ -695,7 +773,6 @@ let SET = { ...DEF }, jadwalLoaded = false;
 // { hari:'Senin', poli:'Poli Penyakit Dalam', dokter:'dr. Nama Dokter, Sp.PD', jam:'08.00 – 12.00', catatan:'' },
 let JADWAL = [
 ];
-let WA_PENDAFTARAN = DEF.waPendaftaran;
 
 // render jadwal
 const todayName=HARI[(new Date().getDay()+6)%7];
@@ -743,36 +820,13 @@ function renderArtikel(list){
   const st=C.store;
   const [s,j,a]=await Promise.allSettled([st.getSettings(),st.list('jadwal'),st.list('artikel')]);
   if(s.status==='fulfilled'){
-    SET={...DEF,...s.value};WA_PENDAFTARAN=SET.waPendaftaran||DEF.waPendaftaran;applyContacts();
+    SET={...DEF,...s.value};applyContacts();
     if(SET.pengumumanAktif&&SET.pengumuman){const el=document.getElementById('ann');el.querySelector('span').textContent=SET.pengumuman;el.hidden=false}
   }
   if(j.status==='fulfilled')JADWAL=j.value;
   jadwalLoaded=true;renderDay(curDay);
   if(a.status==='fulfilled')renderArtikel(a.value);
 })();
-
-// form janji -> WhatsApp
-const poliSel=document.getElementById('poliSel');
-POLI.forEach(p=>poliSel.add(new Option(p,p)));
-const tglK=document.getElementById('tglKunjungan');
-const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-tglK.min=iso(new Date());
-document.querySelector('[name=lahir]').max=iso(new Date());
-document.getElementById('formJanji').addEventListener('submit',e=>{
-  e.preventDefault();
-  const f=e.target,err=document.getElementById('errJanji');let ok=true;
-  f.querySelectorAll('[required]').forEach(i=>{const bad=!i.value.trim();i.classList.toggle('bad',bad);if(bad)ok=false});
-  const hp=f.hp.value.replace(/\D/g,'');
-  if(hp&&(hp.length<9||hp.length>14)){f.hp.classList.add('bad');ok=false}
-  if(!ok){err.textContent='Mohon lengkapi data yang ditandai.';return}
-  err.textContent='';
-  const fmt=v=>new Date(v+'T00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const msg=`Halo RS Cantia, saya ingin mendaftar poliklinik:\n\n`+
-    `Nama: ${f.nama.value.trim()}\nTgl lahir: ${fmt(f.lahir.value)}\nNo. HP: ${f.hp.value.trim()}\n`+
-    `Penjamin: ${f.penjamin.value}\nPoliklinik: ${f.poli.value}\nTgl kunjungan: ${fmt(f.tgl.value)}\n`+
-    (f.keluhan.value.trim()?`Keluhan: ${f.keluhan.value.trim()}\n`:'')+`\nMohon konfirmasi jadwalnya. Terima kasih.`;
-  window.open(`https://wa.me/${WA_PENDAFTARAN}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
-});
 
 document.getElementById('yr').textContent=new Date().getFullYear();
 const nav=document.getElementById('nav'),tt=document.getElementById('totop');
