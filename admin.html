@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel Admin — RS Cantia Tompasobaru</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/800.css">
+<style>
+:root{--sky:#0096c6;--sky-2:#00658e;--sky-soft:#e2f5fb;--pink:#f04f7b;--pink-2:#d63a66;--pink-soft:#fdeaf0;
+--navy:#0b3550;--ink:#1b2b3a;--muted:#62778b;--line:#e4edf4;--bg:#f4f8fb;--ok:#1f9d6b;--ok-soft:#e3f6ee;
+--sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55}
+button,input,select,textarea{font:inherit}
+h1,h2,h3{color:var(--navy);font-weight:800;letter-spacing:-.01em}
+.hidden{display:none!important}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.65rem 1.1rem;border-radius:11px;border:0;font-weight:600;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn-p{background:var(--sky);color:#fff}.btn-p:hover{background:var(--sky-2)}
+.btn-pink{background:var(--pink);color:#fff}.btn-pink:hover{background:var(--pink-2)}
+.btn-g{background:#fff;color:var(--navy);border:1.5px solid var(--line)}.btn-g:hover{border-color:var(--sky)}
+.btn-d{background:var(--pink-soft);color:var(--pink-2)}.btn-d:hover{background:#f9d3e1}
+.btn-sm{padding:.4rem .7rem;font-size:.84rem;border-radius:9px}
+.btn:disabled{opacity:.6;cursor:wait}
+
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:1.5rem;background:radial-gradient(700px 400px at 100% 0,var(--pink-soft),transparent 60%),radial-gradient(700px 500px at 0 100%,var(--sky-soft),transparent 60%),#fff}
+.login-card{width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:24px;padding:2.4rem;box-shadow:0 30px 60px -35px rgba(11,53,80,.45)}
+.logo{width:56px;height:56px;background:#fff;display:grid;place-items:center;margin-bottom:1.2rem;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain;display:block}
+.login-card h1{font-size:1.5rem}
+.login-card p.sub{color:var(--muted);margin:.3rem 0 1.6rem}
+.demo-hint{background:var(--sky-soft);color:var(--sky-2);border-radius:12px;padding:.8rem 1rem;font-size:.86rem;margin-bottom:1.2rem}
+.demo-hint b{color:var(--navy)}
+label.f{display:grid;gap:.35rem;font-weight:600;font-size:.85rem;color:var(--navy);margin-bottom:1rem}
+label.f small{font-weight:400;color:var(--muted)}
+.f input,.f select,.f textarea{padding:.72rem .9rem;border:1.5px solid var(--line);border-radius:11px;background:#fbfdff;color:var(--ink);width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--sky);background:#fff;box-shadow:0 0 0 4px var(--sky-soft)}
+.msg-err{color:var(--pink-2);font-weight:600;font-size:.88rem;min-height:1.2em;margin-bottom:.6rem}
+
+/* layout */
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:var(--navy);color:#b7d0e3;padding:1.4rem 1rem;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:.7rem;align-items:center;padding:.2rem .5rem 1.6rem}
+.brand .logo{width:42px;height:42px;margin:0;padding:3px}
+.brand b{color:#fff;display:block;line-height:1.1}.brand small{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.side-nav{display:grid;gap:.25rem}
+.side-nav button{display:flex;align-items:center;gap:.75rem;padding:.75rem .9rem;border-radius:12px;border:0;background:none;color:#b7d0e3;font-weight:600;cursor:pointer;text-align:left}
+.side-nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+.side-nav button.on{background:linear-gradient(90deg,rgba(0,150,198,.25),rgba(240,79,123,.15));color:#fff}
+.side-foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.1);padding-top:1rem;font-size:.84rem}
+.side-foot .who{color:#fff;font-weight:600;word-break:break-all}
+.side-foot a,.side-foot button{color:#b7d0e3;background:none;border:0;cursor:pointer;display:block;margin-top:.55rem;padding:0;font-weight:600}
+.side-foot a:hover,.side-foot button:hover{color:#fff}
+main{padding:2rem clamp(1rem,3vw,2.5rem);min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.6rem;flex-wrap:wrap}
+.topbar h1{font-size:1.6rem}
+.topbar p{color:var(--muted)}
+.mode{display:inline-flex;gap:.4rem;align-items:center;font-size:.78rem;font-weight:600;padding:.3rem .7rem;border-radius:999px}
+.mode.demo{background:#fff4dc;color:#a46a00}.mode.live{background:var(--ok-soft);color:var(--ok)}
+.burger{display:none;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:.5rem .7rem;cursor:pointer}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.4rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.4rem}
+.stat{padding:1.3rem;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.stat b{font-size:2rem;font-weight:800;display:block;line-height:1.1;color:var(--sky-2)}
+.stat:nth-child(even) b{color:var(--pink-2)}
+.stat span{color:var(--muted);font-size:.88rem}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:1.2rem}
+.card h3{font-size:1.05rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+
+.toolbar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+.toolbar .grow{flex:1}
+.toolbar input,.toolbar select{padding:.6rem .85rem;border:1.5px solid var(--line);border-radius:11px;background:#fff;min-width:0}
+.toolbar input{width:min(260px,100%)}
+.chips{display:flex;gap:.35rem;flex-wrap:wrap}
+.chip{padding:.38rem .8rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:.82rem;cursor:pointer;color:var(--muted)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip .n{opacity:.65;margin-left:.2rem}
+
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:.7rem .8rem;border-bottom:1px solid var(--line);background:#fbfdff}
+td{padding:.8rem;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fbfdff}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:#fff}
+.day-badge{display:inline-block;padding:.2rem .6rem;border-radius:8px;background:var(--sky-soft);color:var(--sky-2);font-weight:700;font-size:.8rem}
+.acts{display:flex;gap:.4rem;justify-content:flex-end}
+.empty{text-align:center;padding:2.5rem 1rem;color:var(--muted)}
+.empty b{display:block;color:var(--navy);font-size:1.05rem;margin-bottom:.3rem}
+
+.art-list{display:grid;gap:.8rem}
+.art{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem}
+.art .em{width:52px;height:52px;border-radius:14px;background:var(--pink-soft);display:grid;place-items:center;font-size:1.6rem}
+.art b{color:var(--navy)}.art p{color:var(--muted);font-size:.88rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{font-size:.72rem;font-weight:700;padding:.18rem .55rem;border-radius:999px;background:var(--sky-soft);color:var(--sky-2);margin-left:.4rem}
+.tag.off{background:#eef1f4;color:var(--muted)}
+.switch{position:relative;width:42px;height:24px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;background:#cfd9e2;border-radius:999px;cursor:pointer;transition:.2s}
+.switch span::after{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.2s}
+.switch input:checked+span{background:var(--ok)}
+.switch input:checked+span::after{transform:translateX(18px)}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+.form-grid .full{grid-column:1/-1}
+.preview-ann{margin-top:.4rem;background:linear-gradient(90deg,var(--sky),var(--pink));color:#fff;padding:.7rem 1rem;border-radius:11px;font-weight:600;font-size:.9rem}
+
+/* modal */
+.modal-bg{position:fixed;inset:0;background:rgba(11,53,80,.45);display:grid;place-items:center;padding:1rem;z-index:100;animation:fade .15s}
+@keyframes fade{from{opacity:0}}
+.modal{background:#fff;border-radius:20px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:1.6rem;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+.modal h3{font-size:1.2rem;margin-bottom:1.2rem}
+.modal .foot{display:flex;gap:.6rem;justify-content:flex-end;margin-top:.4rem}
+.emoji-pick{display:flex;gap:.35rem;flex-wrap:wrap}
+.emoji-pick button{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:1.2rem;cursor:pointer}
+.emoji-pick button.on{border-color:var(--pink);background:var(--pink-soft)}
+
+.toast{position:fixed;bottom:20px;right:20px;z-index:200;display:grid;gap:.5rem}
+.toast div{background:var(--navy);color:#fff;padding:.8rem 1.1rem;border-radius:12px;font-weight:600;font-size:.9rem;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);animation:up .25s}
+.toast div.err{background:var(--pink-2)}
+@keyframes up{from{transform:translateY(12px);opacity:0}}
+.spinner{display:inline-block;width:16px;height:16px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.side-bg{display:none}
+@media(max-width:900px){
+  .side-bg.on{display:block;position:fixed;inset:0;background:rgba(11,53,80,.45);z-index:89}
+  .app{grid-template-columns:1fr}
+  aside{position:fixed;left:0;top:0;width:260px;z-index:90;transform:translateX(-100%);transition:.25s}
+  aside.open{transform:none;box-shadow:20px 0 60px rgba(0,0,0,.3)}
+  .burger{display:inline-block}
+  .stats{grid-template-columns:1fr 1fr}
+  .grid2,.form-grid{grid-template-columns:1fr}
+  .hide-m{display:none}
+  .art{grid-template-columns:auto 1fr}.art .acts{grid-column:1/-1;justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login hidden" id="loginView">
+  <form class="login-card" id="loginForm">
+    <div class="logo"><img src="logo.png" alt="Logo RS Cantia"></div>
+    <h1>Panel Admin</h1>
+    <p class="sub">RS Cantia Tompasobaru — kelola konten website.</p>
+    <div class="demo-hint hidden" id="demoHint">🧪 <b>Mode demo.</b> Masuk dengan email <b>admin@demo</b> dan kata sandi <b>demo123</b>. Data hanya tersimpan di browser ini.</div>
+    <label class="f">Email<input type="text" name="email" autocomplete="username" required></label>
+    <label class="f">Kata sandi<input type="password" name="pw" autocomplete="current-password" required></label>
+    <div class="msg-err" id="loginErr"></div>
+    <button class="btn btn-p" style="width:100%;justify-content:center;padding:.85rem" id="loginBtn">Masuk</button>
+    <p style="text-align:center;margin-top:1.2rem;font-size:.86rem"><a href="index.html" style="color:var(--muted)">← Kembali ke website</a></p>
+  </form>
+</div>
+
+<!-- APP -->
+<div class="app hidden" id="appView">
+  <div class="side-bg" id="sideBg"></div>
+  <aside id="side">
+    <div class="brand"><span class="logo"><img src="logo.png" alt=""></span><span><b>RS Cantia</b><small>Panel Admin</small></span></div>
+    <nav class="side-nav" id="sideNav">
+      <button data-v="dasbor" class="on">📊 Dasbor</button>
+      <button data-v="jadwal">📅 Jadwal Dokter</button>
+      <button data-v="artikel">📰 Info Sehat</button>
+      <button data-v="pengaturan">⚙️ Pengaturan</button>
+    </nav>
+    <div class="side-foot">
+      <div>Masuk sebagai</div><div class="who" id="who"></div>
+      <a href="index.html" target="_blank">↗ Lihat website</a>
+      <button id="logoutBtn">⎋ Keluar</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div style="display:flex;gap:.8rem;align-items:center">
+        <button class="burger" id="burger" aria-label="Menu">☰</button>
+        <div><h1 id="title">Dasbor</h1><p id="subtitle"></p></div>
+      </div>
+      <span class="mode" id="modeBadge"></span>
+    </div>
+
+    <!-- DASBOR -->
+    <section data-view="dasbor">
+      <div class="stats">
+        <div class="stat"><b id="sJadwal">–</b><span>Jadwal praktik</span></div>
+        <div class="stat"><b id="sPoli">–</b><span>Poliklinik terjadwal</span></div>
+        <div class="stat"><b id="sArtikel">–</b><span>Artikel terbit</span></div>
+        <div class="stat"><b id="sAnn">–</b><span>Pengumuman</span></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h3>Praktik hari ini <span class="day-badge" id="todayName"></span></h3><div id="todayList"></div></div>
+        <div class="card"><h3>Pintasan</h3>
+          <div style="display:grid;gap:.6rem">
+            <button class="btn btn-p" data-go="jadwal" data-new="1">＋ Tambah jadwal dokter</button>
+            <button class="btn btn-pink" data-go="artikel" data-new="1">＋ Tulis Info Sehat</button>
+            <button class="btn btn-g" data-go="pengaturan">📢 Ubah pengumuman</button>
+          </div>
+          <p style="color:var(--muted);font-size:.85rem;margin-top:1rem">Perubahan langsung tampil di website setelah halaman dimuat ulang.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- JADWAL -->
+    <section data-view="jadwal" class="hidden">
+      <div class="toolbar">
+        <div class="chips" id="dayChips"></div>
+        <span class="grow"></span>
+        <div style="display:flex;gap:.6rem;flex:1 1 300px;justify-content:flex-end">
+          <input type="search" id="qJadwal" placeholder="Cari dokter / poli…" style="flex:1;max-width:260px">
+          <button class="btn btn-g hidden" id="seedJadwal">Impor jadwal resmi</button>
+          <button class="btn btn-p" id="addJadwal">＋ Tambah</button>
+        </div>
+      </div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Hari</th><th>Poliklinik</th><th>Dokter</th><th>Jam</th><th class="hide-m">Catatan</th><th></th></tr></thead>
+        <tbody id="jadwalBody"></tbody>
+      </table></div>
+    </section>
+
+    <!-- ARTIKEL -->
+    <section data-view="artikel" class="hidden">
+      <div class="toolbar">
+        <span class="grow" style="color:var(--muted)">Artikel yang <b>terbit</b> tampil di bagian “Info Sehat” website (maks. 6 terbaru).</span>
+        <button class="btn btn-g hidden" id="seedArtikel">Isi artikel contoh</button>
+        <button class="btn btn-pink" id="addArtikel">＋ Tulis artikel</button>
+      </div>
+      <div class="art-list" id="artikelList"></div>
+    </section>
+
+    <!-- PENGATURAN -->
+    <section data-view="pengaturan" class="hidden">
+      <form class="card" id="setForm" style="max-width:760px">
+        <h3>Pengumuman</h3>
+        <label class="f" style="display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem"><span class="switch"><input type="checkbox" name="pengumumanAktif"><span></span></span>Tampilkan pengumuman di bagian atas website</label>
+        <label class="f">Isi pengumuman <small>Contoh: Poli Mata tidak praktik tanggal 25 Desember 2026.</small><input name="pengumuman" maxlength="160"></label>
+        <div class="preview-ann hidden" id="annPreview"></div>
+        <h3 style="margin-top:1.6rem">Kontak</h3>
+        <div class="form-grid">
+          <label class="f">Telepon RS<input name="telepon" required></label>
+          <label class="f">Nomor HP<input name="hp"></label>
+          <label class="f">Email<input name="email" type="email"></label>
+        </div>
+        <div class="msg-err" id="setErr"></div>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+          <button class="btn btn-p" id="saveSet">Simpan pengaturan</button>
+          <button type="button" class="btn btn-d hidden" id="resetDemo">Reset data demo</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<div id="modalRoot"></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script>
+const { store, HARI, POLI, esc } = Cantia;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const todayName = HARI[(new Date().getDay() + 6) % 7];
+let jadwal = [], artikel = [], settings = {}, dayFilter = 'Semua';
+
+/* ---------- utils ---------- */
+function toast(msg, err) { const d = document.createElement('div'); d.textContent = msg; if (err) d.className = 'err'; $('#toast').appendChild(d); setTimeout(() => d.remove(), 3200); }
+async function busy(btn, fn) { const t = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; try { await fn(); } finally { btn.disabled = false; btn.innerHTML = t; } }
+function modal(html, onMount) {
+  const bg = document.createElement('div'); bg.className = 'modal-bg';
+  bg.innerHTML = `<div class="modal" role="dialog">${html}</div>`;
+  const close = () => { bg.remove(); document.removeEventListener('keydown', esck); };
+  const esck = e => { if (e.key === 'Escape') close(); };
+  bg.addEventListener('mousedown', e => { if (e.target === bg) close(); });
+  document.addEventListener('keydown', esck);
+  $('#modalRoot').appendChild(bg); bg.querySelectorAll('[data-close]').forEach(b => b.onclick = close);
+  onMount && onMount(bg, close);
+  const first = bg.querySelector('input,select,textarea'); first && first.focus();
+}
+function confirmBox(text, yes) {
+  modal(`<h3>Hapus data?</h3><p style="color:var(--muted);margin-bottom:1.4rem">${text}</p>
+    <div class="foot"><button class="btn btn-g" data-close>Batal</button><button class="btn btn-pink" id="yes">Ya, hapus</button></div>`,
+    (bg, close) => bg.querySelector('#yes').onclick = e => busy(e.currentTarget, async () => { try { await yes(); close(); } catch (ex) { toast(ex.message, true); } }));
+}
+
+/* ---------- auth ---------- */
+$('#modeBadge').className = 'mode ' + (store.mode === 'demo' ? 'demo' : 'live');
+$('#modeBadge').textContent = store.mode === 'demo' ? '🧪 Mode demo (data di browser ini)' : '🟢 Terhubung ke Firebase';
+$('#demoHint').classList.toggle('hidden', store.mode !== 'demo');
+$('#resetDemo').classList.toggle('hidden', store.mode !== 'demo');
+
+$('#loginForm').addEventListener('submit', e => {
+  e.preventDefault(); $('#loginErr').textContent = '';
+  busy($('#loginBtn'), async () => {
+    try { await store.login(e.target.email.value, e.target.pw.value); }
+    catch (err) { $('#loginErr').textContent = err.message; }
+  });
+});
+$('#logoutBtn').onclick = () => store.logout();
+
+store.onAuth(async user => {
+  if (!user) { $('#loginView').classList.remove('hidden'); $('#appView').classList.add('hidden'); return; }
+  if (!(await store.isAdmin())) {
+    $('#loginErr').textContent = 'Akun ini belum terdaftar sebagai admin. Hubungi pengelola website.';
+    await store.logout(); return;
+  }
+  $('#who').textContent = user.email;
+  $('#loginView').classList.add('hidden'); $('#appView').classList.remove('hidden');
+  await loadAll(); show('dasbor');
+});
+
+/* ---------- navigation ---------- */
+const TITLES = { dasbor: ['Dasbor', 'Ringkasan konten website hari ini.'], jadwal: ['Jadwal Dokter', 'Atur jadwal praktik poliklinik per hari.'],
+  artikel: ['Info Sehat', 'Tulis dan terbitkan tips kesehatan.'], pengaturan: ['Pengaturan', 'Pengumuman dan nomor kontak website.'] };
+function show(v) {
+  $$('[data-view]').forEach(s => s.classList.toggle('hidden', s.dataset.view !== v));
+  $$('#sideNav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  $('#title').textContent = TITLES[v][0]; $('#subtitle').textContent = TITLES[v][1];
+  setSide(false);
+}
+$$('#sideNav button').forEach(b => b.onclick = () => show(b.dataset.v));
+const setSide = o => { $('#side').classList.toggle('open', o); $('#sideBg').classList.toggle('on', o); };
+$('#burger').onclick = () => setSide(!$('#side').classList.contains('open'));
+$('#sideBg').onclick = () => setSide(false);
+$$('[data-go]').forEach(b => b.onclick = () => { show(b.dataset.go); if (b.dataset.new) (b.dataset.go === 'jadwal' ? editJadwal : editArtikel)(); });
+
+async function loadAll() {
+  try { [jadwal, artikel, settings] = await Promise.all([store.list('jadwal'), store.list('artikel'), store.getSettings()]); }
+  catch (e) { toast('Gagal memuat data: ' + e.message, true); }
+  renderDash(); renderJadwal(); renderArtikel(); fillSettings();
+}
+
+/* ---------- dasbor ---------- */
+function renderDash() {
+  $('#sJadwal').textContent = jadwal.length;
+  $('#sPoli').textContent = new Set(jadwal.map(j => j.poli)).size;
+  $('#sArtikel').textContent = artikel.filter(a => a.terbit).length;
+  $('#sAnn').textContent = settings.pengumumanAktif && settings.pengumuman ? 'Aktif' : 'Mati';
+  $('#todayName').textContent = todayName;
+  const t = jadwal.filter(j => j.hari === todayName);
+  $('#todayList').innerHTML = t.length ? `<div class="tbl-wrap"><table><tbody>${t.map(j => `<tr><td><b>${esc(j.poli)}</b><br><small style="color:var(--muted)">${esc(j.dokter)}</small></td><td style="text-align:right;font-weight:700;color:var(--pink-2)">${esc(j.jam)}</td></tr>`).join('')}</tbody></table></div>`
+    : `<div class="empty"><b>Belum ada jadwal hari ${todayName}</b>Tambahkan jadwal agar tampil di website.</div>`;
+}
+
+/* ---------- jadwal ---------- */
+function renderJadwal() {
+  $('#seedJadwal').classList.toggle('hidden', !(store.mode === 'firebase' && !jadwal.length));
+  const counts = HARI.reduce((o, h) => (o[h] = jadwal.filter(j => j.hari === h).length, o), {});
+  $('#dayChips').innerHTML = ['Semua', ...HARI].map(h => `<button class="chip ${h === dayFilter ? 'on' : ''}" data-h="${h}">${h === 'Semua' ? h : h.slice(0, 3)}<span class="n">${h === 'Semua' ? jadwal.length : counts[h]}</span></button>`).join('');
+  $$('#dayChips .chip').forEach(c => c.onclick = () => { dayFilter = c.dataset.h; renderJadwal(); });
+  const q = $('#qJadwal').value.toLowerCase();
+  const rows = jadwal.filter(j => (dayFilter === 'Semua' || j.hari === dayFilter) && (!q || (j.dokter + ' ' + j.poli).toLowerCase().includes(q)));
+  $('#jadwalBody').innerHTML = rows.length ? rows.map(j => `<tr>
+    <td><span class="day-badge">${esc(j.hari)}</span></td><td><b>${esc(j.poli)}</b></td><td>${esc(j.dokter)}</td>
+    <td style="white-space:nowrap">${esc(j.jam)}</td><td class="hide-m" style="color:var(--muted)">${esc(j.catatan || '')}</td>
+    <td><div class="acts"><button class="btn btn-g btn-sm" data-e="${j.id}">Ubah</button><button class="btn btn-d btn-sm" data-d="${j.id}">Hapus</button></div></td></tr>`).join('')
+    : `<tr><td colspan="6"><div class="empty"><b>${jadwal.length ? 'Tidak ada jadwal yang cocok' : 'Belum ada jadwal'}</b>${jadwal.length ? 'Ubah filter atau kata kunci.' : 'Klik “＋ Tambah” untuk memasukkan jadwal praktik dokter.'}</div></td></tr>`;
+  $$('#jadwalBody [data-e]').forEach(b => b.onclick = () => editJadwal(jadwal.find(j => j.id === b.dataset.e)));
+  $$('#jadwalBody [data-d]').forEach(b => b.onclick = () => { const j = jadwal.find(x => x.id === b.dataset.d);
+    confirmBox(`Jadwal <b>${esc(j.dokter)}</b> — ${esc(j.poli)}, ${esc(j.hari)} ${esc(j.jam)} akan dihapus.`, async () => { await store.remove('jadwal', j.id); toast('Jadwal dihapus'); await loadAll(); }); });
+}
+$('#qJadwal').oninput = renderJadwal;
+$('#addJadwal').onclick = () => editJadwal();
+
+function editJadwal(j) {
+  const isNew = !j; j = j || { hari: dayFilter !== 'Semua' ? dayFilter : todayName, poli: '', dokter: '', jam: '', catatan: '' };
+  const [m1, m2] = (j.jam || '').split(/\s*[–-]\s*/);
+  const untilDone = isNew || !m2 || /selesai/i.test(m2);
+  const toT = s => (s || '').replace('.', ':');
+  modal(`<h3>${isNew ? 'Tambah' : 'Ubah'} jadwal praktik</h3>
+    <form id="fj">
+      <div class="form-grid">
+        <label class="f">Poliklinik<select name="poli" required><option value="">Pilih…</option>${POLI.map(p => `<option ${p === j.poli ? 'selected' : ''}>${esc(p)}</option>`).join('')}${j.poli && !POLI.includes(j.poli) ? `<option selected>${esc(j.poli)}</option>` : ''}</select></label>
+        <label class="f">Nama dokter<input name="dokter" required value="${esc(j.dokter)}" placeholder="dr. Nama, Sp.M"></label>
+        <label class="f">Mulai<input type="time" name="mulai" required value="${toT(m1)}"></label>
+        <label class="f">Selesai<input type="time" name="selesai" value="${untilDone ? '' : toT(m2)}" ${untilDone ? 'disabled' : ''}>
+          <span style="display:flex;align-items:center;gap:.45rem;font-weight:500;color:var(--muted)"><input type="checkbox" name="sd" ${untilDone ? 'checked' : ''} style="width:auto"> sampai selesai</span></label>
+        <div class="f full"><span>Hari praktik ${isNew ? '<small>(boleh pilih lebih dari satu)</small>' : ''}</span>
+          <div class="chips" id="hariPick">${HARI.map(h => `<button type="button" class="chip ${h === j.hari ? 'on' : ''}" data-h="${h}">${h}</button>`).join('')}</div></div>
+        <label class="f full">Catatan <small>(opsional, mis. “Dengan perjanjian”)</small><input name="catatan" value="${esc(j.catatan || '')}" maxlength="80"></label>
+      </div>
+      <div class="msg-err" id="fjErr"></div>
+      <div class="foot"><button type="button" class="btn btn-g" data-close>Batal</button><button class="btn btn-p" id="fjSave">Simpan</button></div>
+    </form>`, (bg, close) => {
+    bg.querySelector('[name=sd]').onchange = e => { const t = bg.querySelector('[name=selesai]'); t.disabled = e.target.checked; if (e.target.checked) t.value = ''; };
+    bg.querySelectorAll('#hariPick .chip').forEach(c => c.onclick = () => {
+      if (!isNew) bg.querySelectorAll('#hariPick .chip').forEach(x => x.classList.remove('on'));
+      c.classList.toggle('on', isNew ? !c.classList.contains('on') : true);
+    });
+    bg.querySelector('#fj').onsubmit = e => {
+      e.preventDefault(); const f = e.target;
+      const hari = [...bg.querySelectorAll('#hariPick .chip.on')].map(c => c.dataset.h);
+      const err = bg.querySelector('#fjErr');
+      if (!hari.length) return err.textContent = 'Pilih minimal satu hari.';
+      if (!f.sd.checked && (!f.selesai.value || f.selesai.value <= f.mulai.value)) return err.textContent = 'Isi jam selesai setelah jam mulai, atau centang "sampai selesai".';
+      const data = { poli: f.poli.value, dokter: f.dokter.value.trim(), jam: `${f.mulai.value.replace(':', '.')} – ${f.sd.checked ? 'selesai' : f.selesai.value.replace(':', '.')}`, catatan: f.catatan.value.trim() };
+      busy(bg.querySelector('#fjSave'), async () => {
+        try {
+          if (isNew) { for (const h of hari) await store.add('jadwal', { ...data, hari: h }); }
+          else await store.update('jadwal', j.id, { ...data, hari: hari[0] });
+          toast(isNew ? `${hari.length} jadwal ditambahkan` : 'Jadwal diperbarui'); close(); await loadAll();
+        } catch (ex) { err.textContent = ex.message; }
+      });
+    };
+  });
+}
+
+/* ---------- artikel ---------- */
+const EMOJI = ['🦟', '🫀', '🤰', '👶', '💉', '🦷', '👁️', '🧠', '🥗', '🏃', '💊', '🩺', '🫁', '🧴', '🦠', '❤️'];
+function renderArtikel() {
+  $('#seedArtikel').classList.toggle('hidden', !(store.mode === 'firebase' && !artikel.length));
+  $('#artikelList').innerHTML = artikel.length ? artikel.map(a => `<div class="art">
+    <span class="em">${esc(a.emoji || '📰')}</span>
+    <div><b>${esc(a.judul)}</b><span class="tag">${esc(a.kategori)}</span>${a.terbit ? '' : '<span class="tag off">Draf</span>'}<p>${esc(a.ringkas)}</p></div>
+    <div class="acts" style="align-items:center"><label class="switch" title="Terbitkan"><input type="checkbox" data-t="${a.id}" ${a.terbit ? 'checked' : ''}><span></span></label>
+    <button class="btn btn-g btn-sm" data-e="${a.id}">Ubah</button><button class="btn btn-d btn-sm" data-d="${a.id}">Hapus</button></div></div>`).join('')
+    : `<div class="card empty"><b>Belum ada artikel</b>Website akan menampilkan 3 tips bawaan sampai Anda menerbitkan artikel.</div>`;
+  $$('#artikelList [data-t]').forEach(c => c.onchange = async () => { try { await store.update('artikel', c.dataset.t, { terbit: c.checked }); toast(c.checked ? 'Artikel diterbitkan' : 'Artikel dijadikan draf'); await loadAll(); } catch (e) { toast(e.message, true); c.checked = !c.checked; } });
+  $$('#artikelList [data-e]').forEach(b => b.onclick = () => editArtikel(artikel.find(a => a.id === b.dataset.e)));
+  $$('#artikelList [data-d]').forEach(b => b.onclick = () => { const a = artikel.find(x => x.id === b.dataset.d);
+    confirmBox(`Artikel <b>${esc(a.judul)}</b> akan dihapus permanen.`, async () => { await store.remove('artikel', a.id); toast('Artikel dihapus'); await loadAll(); }); });
+}
+$('#addArtikel').onclick = () => editArtikel();
+$('#seedJadwal').onclick = e => busy(e.currentTarget, async () => { try { await store.seedJadwal(); toast('30 jadwal resmi diimpor'); await loadAll(); } catch (ex) { toast(ex.message, true); } });
+$('#seedArtikel').onclick = e => busy(e.currentTarget, async () => { await store.seedArtikel(); toast('3 artikel contoh ditambahkan'); await loadAll(); });
+
+function editArtikel(a) {
+  const isNew = !a; a = a || { judul: '', kategori: '', emoji: '🩺', ringkas: '', detailJudul: '', detail: '', terbit: true };
+  modal(`<h3>${isNew ? 'Tulis' : 'Ubah'} Info Sehat</h3>
+    <form id="fa">
+      <div class="f"><span>Ikon</span><div class="emoji-pick" id="emo">${EMOJI.map(e => `<button type="button" class="${e === a.emoji ? 'on' : ''}">${e}</button>`).join('')}</div></div>
+      <div class="form-grid">
+        <label class="f full">Judul<input name="judul" required maxlength="70" value="${esc(a.judul)}"></label>
+        <label class="f">Kategori<input name="kategori" required maxlength="24" value="${esc(a.kategori)}" list="katList" placeholder="Pencegahan"><datalist id="katList"><option>Pencegahan</option><option>Penyakit Kronis</option><option>Ibu &amp; Anak</option><option>Gizi</option><option>Gaya Hidup</option></datalist></label>
+        <label class="f" style="align-self:end;display:flex;align-items:center;gap:.6rem"><span class="switch"><input type="checkbox" name="terbit" ${a.terbit ? 'checked' : ''}><span></span></span>Terbitkan</label>
+        <label class="f full">Ringkasan <small>Tampil di kartu (maks. 220 karakter)</small><textarea name="ringkas" rows="3" required maxlength="220">${esc(a.ringkas)}</textarea></label>
+        <label class="f full">Judul bagian lipat <small>(opsional, mis. “Tanda bahaya”)</small><input name="detailJudul" maxlength="50" value="${esc(a.detailJudul || '')}"></label>
+        <label class="f full">Isi bagian lipat <small>(opsional)</small><textarea name="detail" rows="3" maxlength="400">${esc(a.detail || '')}</textarea></label>
+      </div>
+      <div class="msg-err" id="faErr"></div>
+      <div class="foot"><button type="button" class="btn btn-g" data-close>Batal</button><button class="btn btn-pink" id="faSave">Simpan</button></div>
+    </form>`, (bg, close) => {
+    let emoji = a.emoji;
+    bg.querySelectorAll('#emo button').forEach(b => b.onclick = () => { bg.querySelectorAll('#emo button').forEach(x => x.classList.remove('on')); b.classList.add('on'); emoji = b.textContent; });
+    bg.querySelector('#fa').onsubmit = e => {
+      e.preventDefault(); const f = e.target;
+      const data = { judul: f.judul.value.trim(), kategori: f.kategori.value.trim(), emoji, ringkas: f.ringkas.value.trim(), detailJudul: f.detailJudul.value.trim(), detail: f.detail.value.trim(), terbit: f.terbit.checked };
+      if (data.detail && !data.detailJudul) return bg.querySelector('#faErr').textContent = 'Isi juga judul bagian lipat.';
+      busy(bg.querySelector('#faSave'), async () => {
+        try { isNew ? await store.add('artikel', data) : await store.update('artikel', a.id, data); toast(isNew ? 'Artikel disimpan' : 'Artikel diperbarui'); close(); await loadAll(); }
+        catch (ex) { bg.querySelector('#faErr').textContent = ex.message; }
+      });
+    };
+  });
+}
+
+/* ---------- pengaturan ---------- */
+const sf = $('#setForm');
+function fillSettings() {
+  ['pengumuman', 'telepon', 'hp', 'email'].forEach(k => sf[k].value = settings[k] || '');
+  sf.pengumumanAktif.checked = !!settings.pengumumanAktif; previewAnn();
+}
+function previewAnn() { const on = sf.pengumumanAktif.checked && sf.pengumuman.value.trim(); $('#annPreview').classList.toggle('hidden', !on); $('#annPreview').textContent = '📢 ' + sf.pengumuman.value; }
+sf.pengumuman.oninput = previewAnn; sf.pengumumanAktif.onchange = previewAnn;
+sf.addEventListener('submit', e => {
+  e.preventDefault(); $('#setErr').textContent = '';
+  if (!sf.checkValidity()) { sf.reportValidity(); return; }
+  if (sf.pengumumanAktif.checked && !sf.pengumuman.value.trim()) return $('#setErr').textContent = 'Isi teks pengumuman atau matikan tampilannya.';
+  const data = { pengumuman: sf.pengumuman.value.trim(), pengumumanAktif: sf.pengumumanAktif.checked, telepon: sf.telepon.value.trim(), hp: sf.hp.value.trim(), email: sf.email.value.trim() };
+  busy($('#saveSet'), async () => { try { await store.saveSettings(data); toast('Pengaturan disimpan'); await loadAll(); } catch (ex) { $('#setErr').textContent = ex.message; } });
+});
+$('#resetDemo').onclick = () => confirmBox('Semua data demo di browser ini akan dikembalikan ke awal.', async () => { await store.resetDemo(); toast('Data demo direset'); await loadAll(); });
+</script>
+</body>
+</html>

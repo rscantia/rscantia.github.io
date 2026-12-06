@@ -181,6 +181,28 @@ footer .logo{padding:4px}
 .svc .tag{position:absolute;top:1.1rem;right:1.1rem;font-size:.7rem;font-weight:700;color:var(--sky-2);background:var(--sky-soft);padding:.2rem .6rem;border-radius:999px;z-index:1}
 .svc.hide{display:none}
 
+/* operasi */
+.op-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.6rem}
+.op{position:relative;border-radius:26px;overflow:hidden;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;transition:.3s}
+.op:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.op-top{padding:1.8rem 1.6rem 1.4rem;color:#fff;position:relative;overflow:hidden}
+.op-top::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.14);right:-60px;top:-70px}
+.op:nth-child(1) .op-top{background:linear-gradient(135deg,var(--sky-2),var(--sky))}
+.op:nth-child(2) .op-top{background:linear-gradient(135deg,var(--pink-2),var(--pink))}
+.op:nth-child(3) .op-top{background:linear-gradient(135deg,var(--navy),var(--sky-2))}
+.op-ic{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:1.6rem;margin-bottom:1rem;position:relative;z-index:1}
+.op-top small{display:block;font-weight:700;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85;position:relative;z-index:1}
+.op-top h3{color:#fff;font-size:1.35rem;margin-top:.3rem;position:relative;z-index:1}
+.op-body{padding:1.4rem 1.6rem 1.6rem;display:flex;flex-direction:column;gap:1rem;flex:1}
+.op-body p{color:var(--muted);font-size:.93rem}
+.op-pts{list-style:none;display:grid;gap:.5rem}
+.op-pts li{display:flex;gap:.55rem;font-size:.9rem;color:var(--ink)}
+.op-pts li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;background:var(--sky-soft);color:var(--sky-2);font-size:.7rem;font-weight:800;display:grid;place-items:center;margin-top:.1rem}
+.op:nth-child(2) .op-pts li::before{background:var(--pink-soft);color:var(--pink-2)}
+.op-doc{margin-top:auto;padding-top:1rem;border-top:1px dashed var(--line);font-size:.86rem;color:var(--muted)}
+.op-doc b{display:block;color:var(--navy);font-size:.9rem}
+.op-note{margin-top:1.8rem;text-align:center;color:var(--muted);font-size:.92rem}
+
 /* rooms */
 .rooms .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:4rem;align-items:start}
 .tabs{display:inline-flex;padding:.35rem;background:var(--sky-soft);border-radius:999px;margin-bottom:1.2rem}
@@ -338,6 +360,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
 .reveal.in{opacity:1;transform:none}
 
 @media (max-width:1000px){
+  .op-grid{grid-template-columns:1fr 1fr}
   .menu{position:fixed;inset:76px 0 auto 0;background:#fff;flex-direction:column;padding:1.5rem 4vw 2rem;gap:1.1rem;border-bottom:1px solid var(--line);transform:translateY(-140%);transition:transform .35s,visibility .35s;visibility:hidden;z-index:-1;box-shadow:var(--shadow)}
   .menu.open{transform:none;visibility:visible}
   .burger{display:block}
@@ -357,6 +380,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
   section{padding:80px 0}
 }
 @media (max-width:600px){
+  .op-grid{grid-template-columns:1fr}
   .svc-grid,.doc-grid,.facil,.art-grid,.row2{grid-template-columns:1fr}
   .jkn-art,.jkn-body{padding:1.8rem 1.3rem}
   .syarat{grid-template-columns:1fr}
@@ -372,7 +396,8 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
   .fab span{display:none}.fab{padding:.95rem}
 }
 .menu a{white-space:nowrap}
-@media (max-width:1180px){
+.nav .btn{white-space:nowrap}
+@media (max-width:1300px){
   .menu{position:fixed;inset:76px 0 auto 0;background:#fff;flex-direction:column;padding:1.5rem 5vw 2rem;gap:1.1rem;border-bottom:1px solid var(--line);transform:translateY(-140%);transition:transform .35s,visibility .35s;visibility:hidden;z-index:-1;box-shadow:var(--shadow)}
   .menu.open{transform:none;visibility:visible}
   .burger{display:block}
@@ -406,7 +431,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
 
 <div class="ann" id="ann" hidden><div class="wrap">📢 <span></span><button aria-label="Tutup" onclick="this.closest('.ann').hidden=true">✕</button></div></div>
 <div class="topbar"><div class="wrap">
-  <span><i class="dot"></i><b>IGD &amp; Ambulans 24 Jam</b> · (0430) 2424453</span>
+  <span><i class="dot"></i><b>IGD 24 Jam</b> · (0430) 2424453</span>
   <span class="soc">
     <a href="https://www.instagram.com/cantiahospital/" target="_blank" rel="noopener">Instagram</a>
     <a href="https://www.facebook.com/rs.cantia.tompasobaru.2025/" target="_blank" rel="noopener">Facebook</a>
@@ -420,7 +445,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
     <span><b>RS Cantia</b><small>Tompasobaru</small></span>
   </a>
   <nav class="menu" id="menu">
-    <a href="#tentang">Tentang</a><a href="#layanan">Layanan</a><a href="#rawat-inap">Rawat Inap</a>
+    <a href="#tentang">Tentang</a><a href="#layanan">Layanan</a><a href="#operasi">Operasi</a><a href="#rawat-inap">Rawat Inap</a>
     <a href="#dokter">Dokter</a><a href="#alur">Alur Berobat</a><a href="#jkn">Mobile JKN</a><a href="#info">Info Sehat</a><a href="#kontak">Kontak</a>
   </nav>
   <a href="#jkn" class="btn btn-sky">📱 Daftar Poli</a>
@@ -467,7 +492,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
         <circle cx="362" cy="292" r="32" fill="#7fd0a0"/><rect x="359" y="295" width="6" height="40" fill="#5a8f6c"/>
       </svg>
       <div class="float f1"><span class="ic">🚑</span><span><b>IGD 24 Jam</b><small>Setiap hari</small></span></div>
-      <div class="float f2"><span class="ic">👩‍⚕️</span><span><b>12 Spesialis</b><small>8 bidang poliklinik</small></span></div>
+      <div class="float f2"><span class="ic">👩‍⚕️</span><span><b><span data-nsp>12</span> Spesialis</b><small><span data-nbid>8</span> bidang poliklinik</small></span></div>
       <div class="float f3"><span class="ic">🛏️</span><span><b>60 Tempat Tidur</b><small>VIP s.d. ICU</small></span></div>
     </div>
   </div>
@@ -476,7 +501,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
 
 <!-- QUICK -->
 <section class="quick"><div class="wrap"><div class="grid">
-  <a href="tel:04302424453" class="qc em reveal"><div class="ic">🚨</div><b>Darurat</b><span>Hubungi IGD &amp; ambulans 24 jam.</span><div class="go">Telepon sekarang →</div></a>
+  <a href="tel:04302424453" class="qc em reveal"><div class="ic">🚨</div><b>Darurat</b><span>Hubungi IGD 24 jam.</span><div class="go">Telepon sekarang →</div></a>
   <a href="#dokter" class="qc reveal"><div class="ic">🩺</div><b>Dokter Spesialis</b><span>Kenali tim dokter kami.</span><div class="go">Lihat →</div></a>
   <a href="#jkn" class="qc reveal"><div class="ic">📱</div><b>Mobile JKN</b><span>Ambil antrean poli dari HP.</span><div class="go">Caranya →</div></a>
   <a href="#kontak" class="qc reveal"><div class="ic">📍</div><b>Lokasi</b><span>Petunjuk arah ke rumah sakit.</span><div class="go">Buka peta →</div></a>
@@ -487,9 +512,9 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
   <span class="chip blue">RS Cantia dalam angka</span>
   <div class="grid">
     <div class="stat reveal"><b data-count="60">60</b><span>Tempat tidur</span></div>
-    <div class="stat reveal"><b data-count="12">12</b><span>Dokter spesialis</span></div>
+    <div class="stat reveal"><b data-count="12" id="statSp">12</b><span>Dokter spesialis</span></div>
     <div class="stat reveal"><b data-count="13">13</b><span>Jenis layanan</span></div>
-    <div class="stat reveal"><b>24/7</b><span>IGD &amp; ambulans</span></div>
+    <div class="stat reveal"><b>24/7</b><span>Instalasi Gawat Darurat</span></div>
   </div>
 </div></section>
 
@@ -533,7 +558,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
     <div class="pf reveal"><small>Luas lahan</small><b>8.800 m²</b></div>
     <div class="pf reveal"><small>Luas bangunan</small><b>1.723 m²</b></div>
     <div class="pf reveal"><small>Dokter umum</small><b>6 dokter</b></div>
-    <div class="pf reveal"><small>Dokter spesialis</small><b>12 dokter · 8 bidang</b></div>
+    <div class="pf reveal"><small>Dokter spesialis</small><b><span data-nsp>12</span> dokter · <span data-nbid>8</span> bidang</b></div>
     <div class="pf wide reveal"><small>Ruang perawatan intensif</small><b>ICU · HCU · NICU · PICU · Isolasi</b></div>
     <div class="pf wide reveal"><small>Penjaminan</small><b>Umum &amp; peserta BPJS Kesehatan (antrean via Mobile JKN)</b></div>
   </div>
@@ -555,8 +580,8 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
     <div class="svc reveal" data-c="sp"><div class="ic">🫀</div><h3>Penyakit Dalam</h3><p>Diabetes, hipertensi, dan gangguan organ dalam.</p></div>
     <div class="svc reveal" data-c="sp"><div class="ic">🤰</div><h3>Kebidanan &amp; Kandungan</h3><p>Pemeriksaan kehamilan, persalinan, dan kesehatan wanita.</p></div>
     <div class="svc reveal" data-c="sp"><div class="ic">🧸</div><h3>Kesehatan Anak</h3><p>Tumbuh kembang, imunisasi, dan perawatan bayi.</p></div>
-    <div class="svc reveal" data-c="sp"><div class="ic">🩹</div><h3>Bedah</h3><p>Tindakan bedah umum dengan dukungan anestesi.</p></div>
-    <div class="svc reveal" data-c="sp"><div class="ic">👁️</div><h3>Mata</h3><p>Pemeriksaan dan penanganan gangguan penglihatan.</p></div>
+    <div class="svc reveal" data-c="sp"><div class="ic">🩹</div><h3>Bedah</h3><p>Konsultasi dan tindakan bedah umum oleh dokter spesialis bedah.</p></div>
+    <div class="svc reveal" data-c="sp"><div class="ic">👁️</div><h3>Mata</h3><p>Pemeriksaan mata dan operasi katarak metode Phacoemulsification.</p></div>
     <div class="svc reveal" data-c="sp"><div class="ic">👂</div><h3>THT – Kepala Leher</h3><p>Telinga, hidung, tenggorok, kepala dan leher.</p></div>
     <div class="svc reveal" data-c="sp"><div class="ic">🧠</div><h3>Saraf</h3><p>Nyeri kepala, kesemutan, dan gangguan saraf.</p></div>
     <div class="svc reveal" data-c="sp"><div class="ic">🦿</div><h3>Rehabilitasi Medik</h3><p>Fisioterapi dan pemulihan fungsi gerak tubuh.</p></div>
@@ -565,6 +590,41 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
     <div class="svc reveal" data-c="penunjang"><div class="ic">🩻</div><h3>Radiologi &amp; Laboratorium</h3><p>Penunjang diagnostik oleh dokter spesialis.</p></div>
     <div class="svc reveal" data-c="penunjang"><div class="ic">💊</div><h3>Farmasi</h3><p>Pelayanan obat untuk pasien rawat jalan dan rawat inap.</p></div>
   </div>
+</div></section>
+
+<!-- OPERASI -->
+<section id="operasi" style="background:#fff"><div class="wrap">
+  <div class="svc-head" style="margin-bottom:0">
+    <div><span class="chip">Layanan Operasi</span><h2>Tindakan operasi oleh <em class="hl">dokter spesialis</em></h2></div>
+    <p class="lead" style="max-width:44ch">Ditangani dokter spesialis di kamar operasi rumah sakit, didampingi tim perawat yang berpengalaman.</p>
+  </div>
+  <div class="op-grid">
+    <article class="op reveal">
+      <div class="op-top"><div class="op-ic">🩺</div><small>Spesialis Bedah</small><h3>Bedah Umum</h3></div>
+      <div class="op-body">
+        <p>Tindakan pembedahan umum setelah pemeriksaan dan konsultasi dengan dokter spesialis bedah.</p>
+        <ul class="op-pts"><li>Konsultasi awal di Poli Bedah</li><li>Perawatan dan kontrol pasca operasi</li></ul>
+        <div class="op-doc"><b>Poli Bedah</b>dr. Ridel Torar, Sp.B · dr. Aubrey W. Pallin, Sp.B</div>
+      </div>
+    </article>
+    <article class="op reveal">
+      <div class="op-top"><div class="op-ic">🤱</div><small>Spesialis Kebidanan &amp; Kandungan</small><h3>Operasi Caesar</h3></div>
+      <div class="op-body">
+        <p>Persalinan melalui operasi (sectio caesarea) sesuai pertimbangan medis dokter kandungan.</p>
+        <ul class="op-pts"><li>Pemeriksaan kehamilan &amp; perencanaan persalinan</li><li>Perawatan ibu dan bayi setelah persalinan, didukung NICU</li></ul>
+        <div class="op-doc"><b>Poli Kebidanan &amp; Kandungan</b>dr. Victor F. Moniaga, Sp.OG</div>
+      </div>
+    </article>
+    <article class="op reveal">
+      <div class="op-top"><div class="op-ic">👁️</div><small>Spesialis Mata</small><h3>Operasi Katarak Phaco</h3></div>
+      <div class="op-body">
+        <p>Operasi katarak dengan metode <b>Phacoemulsification</b>: lensa mata yang keruh dihancurkan dengan gelombang ultrasonik melalui sayatan kecil, lalu diganti lensa tanam.</p>
+        <ul class="op-pts"><li>Sayatan kecil, umumnya tanpa jahitan</li><li>Waktu tindakan relatif singkat</li><li>Pemulihan penglihatan lebih cepat</li></ul>
+        <div class="op-doc"><b>Poli Mata</b>dr. Edmond B. Polii, Sp.M</div>
+      </div>
+    </article>
+  </div>
+  <p class="op-note">Untuk jadwal dan persiapan operasi, konsultasikan terlebih dahulu di poliklinik terkait atau hubungi bagian pendaftaran.</p>
 </div></section>
 
 <!-- ROOMS -->
@@ -605,8 +665,8 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
 <section class="doctors" id="dokter"><div class="wrap">
   <span class="chip" style="background:rgba(240,79,123,.18);color:#f9c0cf">Tim Medis</span>
   <h2>Dokter spesialis kami</h2>
-  <p class="lead">Dua belas dokter spesialis di delapan bidang poliklinik, ditambah dokter gigi, dokter umum, serta perawat dan tenaga kesehatan yang berpengalaman.</p>
-  <div class="doc-grid">
+  <p class="lead" id="dokLead">Dua belas dokter spesialis di delapan bidang poliklinik, ditambah dokter gigi, dokter umum, serta perawat dan tenaga kesehatan yang berpengalaman.</p>
+  <div class="doc-grid" id="docGrid">
     <div class="doc reveal"><span class="av">A</span><div><b>Kesehatan Anak</b><small>Sp.A</small></div><span class="cnt">2<small>dokter</small></span></div>
     <div class="doc reveal"><span class="av">B</span><div><b>Bedah</b><small>Sp.B</small></div><span class="cnt">2<small>dokter</small></span></div>
     <div class="doc reveal"><span class="av">PD</span><div><b>Penyakit Dalam</b><small>Sp.PD</small></div><span class="cnt">2<small>dokter</small></span></div>
@@ -716,7 +776,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
     <a href="tel:04302424453" class="btn btn-sky" style="margin-top:1.5rem">📞 (0430) 2424453</a>
   </div>
   <div>
-    <div class="acc"><button>Apakah IGD buka 24 jam? <i>+</i></button><div class="ans"><p>Ya. Instalasi Gawat Darurat dan layanan ambulans siap melayani 24 jam setiap hari, termasuk hari libur.</p></div></div>
+    <div class="acc"><button>Apakah IGD buka 24 jam? <i>+</i></button><div class="ans"><p>Ya. Instalasi Gawat Darurat siap melayani 24 jam setiap hari, termasuk hari libur.</p></div></div>
     <div class="acc"><button>Bagaimana cara mengetahui jadwal dokter spesialis? <i>+</i></button><div class="ans"><p>Jadwal praktik dapat berubah sewaktu-waktu. Silakan hubungi bagian pendaftaran melalui telepon atau datang langsung untuk jadwal terbaru.</p></div></div>
     <div class="acc"><button>Bagaimana cara daftar poli dengan BPJS? <i>+</i></button><div class="ans"><p>Peserta BPJS Kesehatan dapat mengambil antrean poliklinik melalui aplikasi Mobile JKN, menu Pendaftaran Pelayanan (Antrean), dengan rujukan dari FKTP atau surat kontrol yang berlaku. Untuk asuransi swasta, silakan tanyakan ke loket pendaftaran.</p></div></div>
     <div class="acc"><button>Apa saja ruang perawatan intensif yang tersedia? <i>+</i></button><div class="ans"><p>Tersedia ICU (dengan dan tanpa ventilator), HCU, NICU untuk bayi baru lahir, dan PICU untuk anak.</p></div></div>
@@ -726,7 +786,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
 
 <!-- SOS -->
 <section class="sos"><div class="wrap"><div class="box reveal">
-  <div><h2>Keadaan darurat? Jangan menunggu.</h2><p>Bawa pasien langsung ke IGD atau hubungi ambulans kami — 24 jam, 7 hari seminggu.</p></div>
+  <div><h2>Keadaan darurat? Jangan menunggu.</h2><p>Bawa pasien langsung ke IGD kami — buka 24 jam, 7 hari seminggu.</p></div>
   <div class="btns"><a href="tel:04302424453" class="btn">📞 (0430) 2424453</a><a href="tel:+6282194290720" class="btn">📱 0821-9429-0720</a></div>
 </div></div></section>
 
@@ -757,7 +817,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
         <a href="mailto:rscantia2014@gmail.com" aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 6 10-6"/></svg></a>
       </div>
     </div>
-    <div><h4>Layanan</h4><ul><li><a href="#layanan">Gawat Darurat</a></li><li><a href="#layanan">Poliklinik Spesialis</a></li><li><a href="#rawat-inap">Rawat Inap</a></li><li><a href="#rawat-inap">ICU · NICU · PICU</a></li></ul></div>
+    <div><h4>Layanan</h4><ul><li><a href="#layanan">Gawat Darurat</a></li><li><a href="#layanan">Poliklinik Spesialis</a></li><li><a href="#operasi">Operasi Caesar &amp; Katarak Phaco</a></li><li><a href="#rawat-inap">Rawat Inap</a></li><li><a href="#rawat-inap">ICU · NICU · PICU</a></li></ul></div>
     <div><h4>Informasi</h4><ul><li><a href="#tentang">Tentang Kami</a></li><li><a href="#dokter">Dokter</a></li><li><a href="#alur">Alur Berobat</a></li><li><a href="#faq">FAQ</a></li></ul></div>
     <div><h4>Kontak</h4><ul><li>(0430) 2424453</li><li>0821-9429-0720</li><li>rscantia2014@gmail.com</li><li>Pinaesaan, Tompasobaru</li></ul></div>
   </div>
@@ -767,16 +827,20 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
 <a href="tel:04302424453" class="fab" aria-label="Telepon IGD">🚑 <span>IGD 24 Jam</span></a>
 <button class="totop" id="totop" aria-label="Kembali ke atas">↑</button>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
 <script>
-/* ================== PENGATURAN — ubah di sini ==================
-   Versi statis: semua data diubah langsung di file ini lalu di-commit ke GitHub. */
-const C = null;
+/* Data diatur lewat admin.html (Firebase). Nilai di bawah adalah data bawaan,
+   dipakai bila Firebase belum diisi atau tidak bisa diakses. */
+const C = window.Cantia || null;
 const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const HARI = ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
 const POLI = ['Poli Umum','Poli Gigi & Mulut','Poli Penyakit Dalam','Poli Kebidanan & Kandungan','Poli Anak','Poli Bedah','Poli Mata','Poli THT-KL','Poli Saraf','Poli Rehabilitasi Medik'];
 const DEF = { waPendaftaran:'6282194290720', telepon:'(0430) 2424453', hp:'0821-9429-0720', email:'rscantia2014@gmail.com' };
 /* ================================================================ */
-let SET = { ...DEF }, jadwalLoaded = false;
+let SET = { ...DEF }, jadwalLoaded = true;
 // Jadwal praktik dokter. Isi dengan data resmi dari rumah sakit, contoh:
 // { hari:'Senin', poli:'Poli Penyakit Dalam', dokter:'dr. Nama Dokter, Sp.PD', jam:'08.00 – 12.00', catatan:'' },
 let JADWAL = [
@@ -843,6 +907,25 @@ function applyContacts(){
   while((n=w.nextNode())){let t=n.nodeValue;map.forEach(([a,b])=>{t=t.split(a).join(b)});if(t!==n.nodeValue)n.nodeValue=t}
 }
 
+// Kartu dokter spesialis per bidang, dihitung otomatis dari jadwal
+const POLI_INFO={'Poli Anak':['A','Kesehatan Anak'],'Poli Bedah':['B','Bedah'],'Poli Penyakit Dalam':['PD','Penyakit Dalam'],'Poli Rehabilitasi Medik':['KFR','Rehabilitasi Medik'],'Poli Mata':['M','Mata'],'Poli Saraf':['N','Saraf (Neurologi)'],'Poli Kebidanan & Kandungan':['OG','Kebidanan & Kandungan'],'Poli THT-KL':['THT','THT – Kepala Leher']};
+const NON_SP=['Poli Umum','Poli Gigi & Mulut'];
+function renderDokter(list){
+  const g={};list.forEach(r=>{if(NON_SP.includes(r.poli)||!r.dokter)return;(g[r.poli]=g[r.poli]||new Set()).add(r.dokter.trim())});
+  const polis=Object.keys(g);if(!polis.length)return;
+  const order=Object.keys(POLI_INFO);
+  polis.sort((a,b)=>g[b].size-g[a].size||((order.indexOf(a)+99)%99)-((order.indexOf(b)+99)%99));
+  const card=p=>{const docs=[...g[p]];const info=POLI_INFO[p]||[p.replace(/^Poli\s+/,'').split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase(),p.replace(/^Poli\s+/,'')];
+    const sp=(docs[0].match(/,\s*(Sp\.?\s*[^,]+)$/i)||[])[1]||'';
+    return `<div class="doc reveal in" title="${esc(docs.join(' · '))}"><span class="av">${esc(info[0])}</span><div><b>${esc(info[1])}</b><small>${esc(sp)}</small></div><span class="cnt">${docs.length}<small>dokter</small></span></div>`};
+  document.getElementById('docGrid').innerHTML=polis.map(card).join('');
+  const nSp=polis.reduce((t,p)=>t+g[p].size,0),nBid=polis.length;
+  document.querySelectorAll('[data-nsp]').forEach(e=>e.textContent=nSp);
+  document.querySelectorAll('[data-nbid]').forEach(e=>e.textContent=nBid);
+  const st=document.getElementById('statSp');st.dataset.count=nSp;st.textContent=nSp;
+  document.getElementById('dokLead').textContent=`${nSp} dokter spesialis di ${nBid} bidang poliklinik, ditambah dokter gigi, dokter umum, serta perawat dan tenaga kesehatan yang berpengalaman.`;
+}
+
 // Info Sehat dari admin (jika ada artikel terbit); jika tidak, artikel bawaan tetap tampil
 function renderArtikel(list){
   const pub=list.filter(a=>a.terbit).slice(0,6);if(!pub.length)return;
@@ -854,14 +937,14 @@ function renderArtikel(list){
 }
 
 (async()=>{
-  if(!C){jadwalLoaded=true;renderDay(curDay);return}
+  if(!C)return;
   const st=C.store;
   const [s,j,a]=await Promise.allSettled([st.getSettings(),st.list('jadwal'),st.list('artikel')]);
   if(s.status==='fulfilled'){
     SET={...DEF,...s.value};applyContacts();
     if(SET.pengumumanAktif&&SET.pengumuman){const el=document.getElementById('ann');el.querySelector('span').textContent=SET.pengumuman;el.hidden=false}
   }
-  if(j.status==='fulfilled')JADWAL=j.value;
+  if(j.status==='fulfilled'&&j.value.length){JADWAL=j.value;renderDokter(JADWAL)}
   jadwalLoaded=true;renderDay(curDay);
   if(a.status==='fulfilled')renderArtikel(a.value);
 })();
