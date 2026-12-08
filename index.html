@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RS Cantia Tompasobaru — Melayani dengan Kasih dalam Profesionalisme</title>
-<meta name="description" content="Rumah Sakit Umum Cantia Tompasobaru, Minahasa Selatan. IGD 24 jam, ambulans, poliklinik spesialis, rawat inap, ICU, NICU dan PICU.">
+<meta name="description" content="Rumah Sakit Umum Cantia Tompasobaru, Minahasa Selatan. IGD 24 jam, poliklinik spesialis, rawat inap, ICU, NICU dan PICU.">
 <meta name="theme-color" content="#0096c6">
 <meta property="og:type" content="website">
 <meta property="og:title" content="RS Cantia Tompasobaru">
@@ -170,8 +170,8 @@ footer .logo{padding:4px}
 .filters{display:flex;gap:.5rem;flex-wrap:wrap}
 .fl{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.55rem 1.1rem;font-weight:600;font-size:.88rem;cursor:pointer;color:var(--muted);transition:.2s}
 .fl.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
-.svc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;transition:.3s;position:relative;overflow:hidden}
+.svc-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem}
+.svc{flex:0 1 calc(25% - .75rem);min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;transition:.3s;position:relative;overflow:hidden}
 .svc::after{content:"";position:absolute;inset:auto -40px -40px auto;width:110px;height:110px;border-radius:50%;background:var(--pink-soft);transform:scale(0);transition:.4s}
 .svc:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
 .svc:hover::after{transform:scale(1)}
@@ -182,14 +182,15 @@ footer .logo{padding:4px}
 .svc.hide{display:none}
 
 /* operasi */
-.op-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.6rem}
+.op-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:1.2rem;margin-top:2.6rem}
+.op-grid .op{flex:0 1 calc(33.333% - .8rem);min-width:0}
 .op{position:relative;border-radius:26px;overflow:hidden;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;transition:.3s}
 .op:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
 .op-top{padding:1.8rem 1.6rem 1.4rem;color:#fff;position:relative;overflow:hidden}
 .op-top::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.14);right:-60px;top:-70px}
-.op:nth-child(1) .op-top{background:linear-gradient(135deg,var(--sky-2),var(--sky))}
-.op:nth-child(2) .op-top{background:linear-gradient(135deg,var(--pink-2),var(--pink))}
-.op:nth-child(3) .op-top{background:linear-gradient(135deg,var(--navy),var(--sky-2))}
+.op:nth-child(3n+1) .op-top{background:linear-gradient(135deg,var(--sky-2),var(--sky))}
+.op:nth-child(3n+2) .op-top{background:linear-gradient(135deg,var(--pink-2),var(--pink))}
+.op:nth-child(3n) .op-top{background:linear-gradient(135deg,var(--navy),var(--sky-2))}
 .op-ic{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:1.6rem;margin-bottom:1rem;position:relative;z-index:1}
 .op-top small{display:block;font-weight:700;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85;position:relative;z-index:1}
 .op-top h3{color:#fff;font-size:1.35rem;margin-top:.3rem;position:relative;z-index:1}
@@ -226,8 +227,8 @@ footer .logo{padding:4px}
 .doctors::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(var(--sky),transparent 65%);opacity:.2;left:-180px;bottom:-200px}
 .doctors .wrap{position:relative;z-index:1}
 .doctors h2{color:#fff}.doctors .lead{color:#b9d6ea}
-.doc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.6rem}
-.doc{border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:1.3rem;display:flex;gap:1rem;align-items:center;background:rgba(255,255,255,.05);backdrop-filter:blur(4px);transition:.25s}
+.doc-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-top:2.6rem}
+.doc{flex:0 1 calc(33.333% - .67rem);min-width:0;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:1.3rem;display:flex;gap:1rem;align-items:center;background:rgba(255,255,255,.05);backdrop-filter:blur(4px);transition:.25s}
 .doc:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
 .doc .av{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--sky),var(--pink));color:#fff;display:grid;place-items:center;font-weight:800;font-size:.95rem;flex:none}
 .doc b{display:block}.doc small{color:#b9d6ea}
@@ -361,7 +362,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
 .reveal.in{opacity:1;transform:none}
 
 @media (max-width:1000px){
-  .op-grid{grid-template-columns:1fr 1fr}
+  .op-grid .op{flex-basis:calc(50% - .6rem)}
   .menu{position:fixed;inset:76px 0 auto 0;background:#fff;flex-direction:column;padding:1.5rem 4vw 2rem;gap:1.1rem;border-bottom:1px solid var(--line);transform:translateY(-140%);transition:transform .35s,visibility .35s;visibility:hidden;z-index:-1;box-shadow:var(--shadow)}
   .menu.open{transform:none;visibility:visible}
   .burger{display:block}
@@ -370,8 +371,8 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
   .visual{max-width:480px;margin:auto;width:100%}
   .quick{margin-top:-70px}
   .quick .grid,.stats .grid{grid-template-columns:1fr 1fr}
-  .svc-grid{grid-template-columns:1fr 1fr}
-  .doc-grid{grid-template-columns:1fr 1fr}
+  .svc{flex-basis:calc(50% - .5rem)}
+  .doc{flex-basis:calc(50% - .5rem)}
   .steps-grid{grid-template-columns:1fr 1fr;row-gap:2.2rem}
   .steps-grid::before{display:none}
   footer .grid{grid-template-columns:1fr 1fr}
@@ -381,11 +382,13 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
   section{padding:80px 0}
 }
 @media (max-width:600px){
-  .op-grid{grid-template-columns:1fr}
-  .svc-grid,.doc-grid,.facil,.art-grid,.row2{grid-template-columns:1fr}
+  .op-grid .op{flex-basis:100%}
+  .facil,.art-grid,.row2{grid-template-columns:1fr}
+  .doc{flex-basis:100%}
+  .svc-grid{gap:.7rem}.svc{flex-basis:calc(50% - .35rem);padding:1.1rem}.svc h3{font-size:.93rem}.svc p{font-size:.8rem}.svc .ic{width:44px;height:44px;margin-bottom:.7rem;font-size:1.2rem}.svc .tag{top:.7rem;right:.7rem}
   .jkn-art,.jkn-body{padding:1.8rem 1.3rem}
   .syarat{grid-template-columns:1fr}
-  .pf.wide{grid-column:auto}
+  .pf.wide{grid-column:1/-1}
   .profil{grid-template-columns:1fr 1fr}
   .srow{grid-template-columns:1fr auto}.srow .dr{grid-column:1/-1;order:3}
   .quick .grid{grid-template-columns:1fr 1fr;gap:.7rem}
@@ -396,6 +399,34 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
   footer .grid{grid-template-columns:1fr}
   .fab span{display:none}.fab{padding:.95rem}
 }
+/* praktik hari ini */
+.today{padding:64px 0 0}
+.tbox{background:#fff;border:1px solid var(--line);border-radius:24px;padding:1.6rem;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.tbox::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--sky),var(--pink))}
+.thead{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.thead h2{font-size:clamp(1.3rem,2.4vw,1.7rem);margin:.5rem 0 .2rem}
+.thead .sub{color:var(--muted);font-size:.92rem}
+.thead .all{font-weight:700;color:var(--sky-2);font-size:.9rem;white-space:nowrap}
+.thead .all:hover{color:var(--pink-2)}
+.tlist{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem}
+.ti{flex:0 1 calc(25% - .6rem);min-width:0;position:relative;display:flex;flex-direction:column;gap:.15rem;border:1px solid var(--line);border-radius:16px;padding:.95rem 1.05rem;background:linear-gradient(180deg,#fff,var(--sky-soft));transition:.25s}
+.ti:hover{transform:translateY(-3px);border-color:var(--sky-mid)}
+.ti b{color:var(--navy);font-size:.95rem;padding-right:.2rem}
+.ti small{color:var(--muted);font-size:.84rem}
+.ti .tm{margin-top:.55rem;align-self:flex-start;font-weight:700;font-size:.8rem;color:var(--pink-2);background:var(--pink-soft);padding:.22rem .65rem;border-radius:999px}
+.ti.off{opacity:.7;background:#fafbfc}
+.ti.off small{text-decoration:line-through}
+.ti.off .tm{background:#fff4dc;color:#a46a00}
+@media (max-width:1000px){.ti{flex-basis:calc(33.333% - .54rem)}}
+@media (max-width:760px){.ti{flex-basis:calc(50% - .4rem)}}
+@media (max-width:600px){
+  .today{padding-top:48px}
+  .tbox{padding:1.2rem 1rem}
+  .tlist{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.7rem;padding-bottom:.5rem;margin:0 -.2rem;-webkit-overflow-scrolling:touch}
+  .ti{flex:0 0 78%;scroll-snap-align:start}
+  .tlist{justify-content:flex-start}
+}
+
 .menu a{white-space:nowrap}
 .nav .btn{white-space:nowrap}
 @media (max-width:1300px){
@@ -416,7 +447,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
   .f1{top:2%;left:0}.f2{bottom:22%;left:0}.f3{bottom:2%;right:0}
   h2{font-size:1.7rem}
   .stat{padding:1.4rem .6rem}
-  .profil{grid-template-columns:1fr}
+  .profil{grid-template-columns:1fr 1fr;gap:.6rem}.pf{padding:.8rem .85rem}.pf b{font-size:.88rem}
   .phone{width:165px}
   .jsteps li{padding:.75rem .8rem;gap:.7rem}
   .sched{padding:1.1rem}
@@ -461,7 +492,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
       <h1>Sehat bersama,<br>dekat dengan <em class="hl">keluarga</em> Anda.</h1>
       <p class="lead">RS Cantia Tompasobaru melayani masyarakat Minahasa Selatan dengan IGD 24 jam, dokter spesialis, dan perawatan intensif untuk dewasa, bayi, dan anak — tanpa harus jauh ke kota.</p>
       <div class="actions">
-        <a href="tel:04302424453" class="btn btn-pink">🚑 Gawat Darurat 24 Jam</a>
+        <a href="tel:04302424453" class="btn btn-pink">🚨 Gawat Darurat 24 Jam</a>
         <a href="#jkn" class="btn btn-line">📱 Daftar Poli via Mobile JKN</a>
       </div>
       <div class="trust">
@@ -492,7 +523,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
         <circle cx="40" cy="300" r="26" fill="#7fd0a0"/><rect x="37" y="300" width="6" height="35" fill="#5a8f6c"/>
         <circle cx="362" cy="292" r="32" fill="#7fd0a0"/><rect x="359" y="295" width="6" height="40" fill="#5a8f6c"/>
       </svg>
-      <div class="float f1"><span class="ic">🚑</span><span><b>IGD 24 Jam</b><small>Setiap hari</small></span></div>
+      <div class="float f1"><span class="ic">🚨</span><span><b>IGD 24 Jam</b><small>Setiap hari</small></span></div>
       <div class="float f2"><span class="ic">👩‍⚕️</span><span><b><span data-nsp>12</span> Spesialis</b><small><span data-nbid>8</span> bidang poliklinik</small></span></div>
       <div class="float f3"><span class="ic">🛏️</span><span><b>60 Tempat Tidur</b><small>VIP s.d. ICU</small></span></div>
     </div>
@@ -506,6 +537,15 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
   <a href="#dokter" class="qc reveal"><div class="ic">🩺</div><b>Dokter Spesialis</b><span>Kenali tim dokter kami.</span><div class="go">Lihat →</div></a>
   <a href="#jkn" class="qc reveal"><div class="ic">📱</div><b>Mobile JKN</b><span>Ambil antrean poli dari HP.</span><div class="go">Caranya →</div></a>
   <a href="#kontak" class="qc reveal"><div class="ic">📍</div><b>Lokasi</b><span>Petunjuk arah ke rumah sakit.</span><div class="go">Buka peta →</div></a>
+</div></div></section>
+
+<!-- HARI INI -->
+<section class="today" id="hariini"><div class="wrap"><div class="tbox reveal">
+  <div class="thead">
+    <div><span class="chip">📅 Hari ini</span><h2 id="todayTitle">Praktik hari ini</h2><p class="sub" id="todaySub"></p></div>
+    <a class="all" href="#dokter">Lihat jadwal lengkap →</a>
+  </div>
+  <div class="tlist" id="todayList"></div>
 </div></div></section>
 
 <!-- STATS -->
@@ -577,7 +617,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
     </div>
   </div>
   <div class="svc-grid">
-    <div class="svc reveal" data-c="dasar"><span class="tag">24 jam</span><div class="ic">🚑</div><h3>Gawat Darurat</h3><p>Penanganan cepat kondisi darurat dan kecelakaan, didukung ambulans.</p></div>
+    <div class="svc reveal" data-c="dasar"><span class="tag">24 jam</span><div class="ic">🚨</div><h3>Gawat Darurat</h3><p>Penanganan cepat kondisi darurat dan kecelakaan, siaga 24 jam.</p></div>
     <div class="svc reveal" data-c="sp"><div class="ic">🫀</div><h3>Penyakit Dalam</h3><p>Diabetes, hipertensi, dan gangguan organ dalam.</p></div>
     <div class="svc reveal" data-c="sp"><div class="ic">🤰</div><h3>Kebidanan &amp; Kandungan</h3><p>Pemeriksaan kehamilan, persalinan, dan kesehatan wanita.</p></div>
     <div class="svc reveal" data-c="sp"><div class="ic">🧸</div><h3>Kesehatan Anak</h3><p>Tumbuh kembang, imunisasi, dan perawatan bayi.</p></div>
@@ -599,7 +639,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
     <div><span class="chip">Layanan Operasi</span><h2>Tindakan operasi oleh <em class="hl">dokter spesialis</em></h2></div>
     <p class="lead" style="max-width:44ch">Ditangani dokter spesialis di kamar operasi rumah sakit, didampingi tim perawat yang berpengalaman.</p>
   </div>
-  <div class="op-grid">
+  <div class="op-grid" id="opGrid">
     <article class="op reveal">
       <div class="op-top"><div class="op-ic">🩺</div><small>Spesialis Bedah</small><h3>Bedah Umum</h3></div>
       <div class="op-body">
@@ -635,7 +675,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
     <h2>Kamar nyaman, perawatan yang <em class="hl">tenang</em></h2>
     <p class="lead">Tersedia 60 tempat tidur — dari ruang VIP hingga perawatan intensif untuk dewasa, bayi, dan anak.</p>
     <div class="facil">
-      <div>🚑 Ambulans</div><div>💊 Instalasi Farmasi</div>
+      <div>💊 Instalasi Farmasi</div>
       <div>🩻 Radiologi</div><div>🧪 Laboratorium</div>
     </div>
     <p style="color:var(--muted);font-size:.9rem;margin-top:1.4rem">Ketersediaan kamar dapat berubah. Silakan hubungi bagian pendaftaran.</p>
@@ -776,7 +816,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
     <p class="lead">Jawaban singkat untuk pertanyaan yang sering diajukan. Belum terjawab? Hubungi kami langsung.</p>
     <a href="tel:04302424453" class="btn btn-sky" style="margin-top:1.5rem">📞 (0430) 2424453</a>
   </div>
-  <div>
+  <div id="faqList">
     <div class="acc"><button>Apakah IGD buka 24 jam? <i>+</i></button><div class="ans"><p>Ya. Instalasi Gawat Darurat siap melayani 24 jam setiap hari, termasuk hari libur.</p></div></div>
     <div class="acc"><button>Bagaimana cara mengetahui jadwal dokter spesialis? <i>+</i></button><div class="ans"><p>Jadwal praktik dapat berubah sewaktu-waktu. Silakan hubungi bagian pendaftaran melalui telepon atau datang langsung untuk jadwal terbaru.</p></div></div>
     <div class="acc"><button>Bagaimana cara daftar poli dengan BPJS? <i>+</i></button><div class="ans"><p>Peserta BPJS Kesehatan dapat mengambil antrean poliklinik melalui aplikasi Mobile JKN, menu Pendaftaran Pelayanan (Antrean), dengan rujukan dari FKTP atau surat kontrol yang berlaku. Untuk asuransi swasta, silakan tanyakan ke loket pendaftaran.</p></div></div>
@@ -825,7 +865,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.6rem;paddi
   <div class="bottom"><span>© <span id="yr"></span> RS Cantia Tompasobaru · PT Ratna Timur Tumarendem</span><span>Melayani dengan kasih dalam profesionalisme 💗</span></div>
 </div></footer>
 
-<a href="tel:04302424453" class="fab" aria-label="Telepon IGD">🚑 <span>IGD 24 Jam</span></a>
+<a href="tel:04302424453" class="fab" aria-label="Telepon IGD">🚨 <span>IGD 24 Jam</span></a>
 <button class="totop" id="totop" aria-label="Kembali ke atas">↑</button>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -890,8 +930,22 @@ function renderDay(h){
   if(!rows.length){body.innerHTML=`<div class="empty"><b>Tidak ada praktik poliklinik hari ${h}</b>IGD tetap buka 24 jam.</div>`;return}
   body.innerHTML=rows.map(r=>`<div class="srow${r.libur?' off':''}"><div><b>${esc(r.poli)}</b>${r.libur?`<small class="lib">⚠️ ${esc(r.liburKet||'Dokter sedang tidak praktik')}</small>`:r.catatan?`<small>${esc(r.catatan)}</small>`:''}</div><div class="dr">${esc(r.dokter)}</div><div class="jam">${r.libur?'<span class="tp">Tidak praktik</span>':esc(r.jam)}</div></div>`).join('');
 }
+
+// Ringkasan praktik hari ini (otomatis dari jadwal)
+const minOf=t=>{const m=(t||'').match(/(\d{1,2})[.:](\d{2})/);return m?+m[1]*60+ +m[2]:9999};
+function renderToday(){
+  const el=document.getElementById('todayList');if(!el)return;
+  const rows=JADWAL.filter(j=>j.hari===todayName).sort((a,b)=>minOf(a.jam)-minOf(b.jam));
+  const now=new Date();
+  document.getElementById('todayTitle').textContent='Praktik hari ini · '+now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
+  const sub=document.getElementById('todaySub');
+  if(!rows.length){sub.textContent='IGD tetap buka 24 jam.';el.innerHTML=`<div class="empty" style="grid-column:1/-1;padding:1.4rem 0">Tidak ada praktik poliklinik hari ${esc(todayName)}.</div>`;return}
+  const aktif=rows.filter(r=>!r.libur);
+  sub.textContent=`${aktif.length} jadwal di ${new Set(aktif.map(r=>r.poli)).size} poliklinik · IGD tetap buka 24 jam`;
+  el.innerHTML=rows.map(r=>{return `<div class="ti${r.libur?' off':''}"><b>${esc(r.poli)}</b><small>${esc(r.dokter)}</small><span class="tm">${r.libur?esc(r.liburKet||'Tidak praktik'):esc(r.jam)}</span></div>`}).join('');
+}
 HARI.forEach(h=>{const b=document.createElement('button');b.className='day'+(h===todayName?' today':'');b.dataset.h=h;b.textContent=h.slice(0,3);b.onclick=()=>renderDay(h);daysEl.appendChild(b)});
-renderDay(todayName);
+renderDay(todayName);renderToday();
 
 // ganti nomor/email di seluruh halaman bila diubah dari admin
 function applyContacts(){
@@ -937,16 +991,26 @@ function renderArtikel(list){
     ${a.detail?`<details><summary>${esc(a.detailJudul||'Selengkapnya')}</summary><p>${esc(a.detail)}</p></details>`:''}</div></article>`).join('');
 }
 
+
+
+function renderFaq(list){
+  const g=document.getElementById('faqList');if(!g||!Array.isArray(list)||!list.length)return;
+  g.innerHTML=list.map(f=>`<div class="acc"><button>${esc(f.q||'')} <i>+</i></button><div class="ans"><p>${esc(f.a||'')}</p></div></div>`).join('');
+}
+function renderOperasi(list){
+  const g=document.getElementById('opGrid');if(!g||!Array.isArray(list)||!list.length)return;
+  g.innerHTML=list.map(o=>`<article class="op reveal in"><div class="op-top"><div class="op-ic">${esc(o.ikon||'🩺')}</div><small>${esc(o.spesialis||'')}</small><h3>${esc(o.nama||'')}</h3></div><div class="op-body"><p>${esc(o.deskripsi||'')}</p>${(o.poin&&o.poin.length)?'<ul class="op-pts">'+o.poin.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>':''}${(o.poli||o.dokter)?'<div class="op-doc"><b>'+esc(o.poli||'')+'</b>'+esc(o.dokter||'')+'</div>':''}</div></article>`).join('');
+}
 (async()=>{
   if(!C)return;
   const st=C.store;
   const [s,j,a]=await Promise.allSettled([st.getSettings(),st.list('jadwal'),st.list('artikel')]);
   if(s.status==='fulfilled'){
-    SET={...DEF,...s.value};applyContacts();
+    SET={...DEF,...s.value};applyContacts();renderOperasi(SET.operasi);renderFaq(SET.faq);
     if(SET.pengumumanAktif&&SET.pengumuman){const el=document.getElementById('ann');el.querySelector('span').textContent=SET.pengumuman;el.hidden=false}
   }
   if(j.status==='fulfilled'&&j.value.length){JADWAL=j.value;renderDokter(JADWAL)}
-  jadwalLoaded=true;renderDay(curDay);
+  jadwalLoaded=true;renderDay(curDay);renderToday();
   if(a.status==='fulfilled')renderArtikel(a.value);
 })();
 
@@ -973,9 +1037,10 @@ document.querySelectorAll('.fl').forEach(f=>f.onclick=()=>{
   document.querySelectorAll('.svc').forEach(s=>s.classList.toggle('hide',f.dataset.f!=='all'&&s.dataset.c!==f.dataset.f));
 });
 // accordion
-document.querySelectorAll('.acc button').forEach(btn=>btn.onclick=()=>{
+document.getElementById('faqList').addEventListener('click',e=>{
+  const btn=e.target.closest('.acc button');if(!btn)return;
   const a=btn.parentElement,ans=a.querySelector('.ans'),open=a.classList.contains('open');
-  document.querySelectorAll('.acc').forEach(x=>{x.classList.remove('open');x.querySelector('.ans').style.maxHeight=0});
+  document.querySelectorAll('#faqList .acc').forEach(x=>{x.classList.remove('open');x.querySelector('.ans').style.maxHeight=0});
   if(!open){a.classList.add('open');ans.style.maxHeight=ans.scrollHeight+'px'}
 });
 // reveal

@@ -375,6 +375,14 @@ tr.off .lib{opacity:1}
   .hide-m{display:none!important}
 }
 @media(max-width:380px){.stats{grid-template-columns:1fr}.welcome .acts .btn{flex:1}}
+
+.opl{display:grid;gap:.9rem}
+.opi{border:1.5px solid var(--line-2);border-radius:16px;padding:1rem;background:#fbfdfe;position:relative}
+.opi h4{font-size:.9rem;margin-bottom:.7rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.opi .g2{display:grid;grid-template-columns:70px 1fr;gap:.7rem}
+.opi .f{margin-bottom:.7rem}.opi .f:last-child{margin-bottom:0}
+.opi .rm{border:0;background:var(--pink-soft);color:var(--pink-2);border-radius:10px;padding:.35rem .7rem;font-weight:700;cursor:pointer;font-size:.78rem}
+.opi textarea{min-height:64px}
 </style>
 </head>
 <body>
@@ -536,6 +544,16 @@ tr.off .lib{opacity:1}
           <label class="f">Telepon RS<div class="inp"><span data-i="phone"></span><input name="telepon" required></div></label>
           <label class="f">Nomor HP<div class="inp"><span data-i="mobile"></span><input name="hp"></div></label>
           <label class="f" style="margin:0">Email<div class="inp"><span data-i="mail"></span><input name="email" type="email"></div></label>
+        </div>
+        <div class="card" style="grid-column:1/-1">
+          <div class="card-h"><h3><span class="ic" data-i="globe"></span>Layanan operasi</h3><button type="button" class="btn btn-w" id="opAdd">+ Tambah layanan</button></div>
+          <p class="sub" style="margin-bottom:1rem;color:var(--muted);font-size:.86rem">Tampil di bagian "Layanan Operasi" website. Satu poin per baris.</p>
+          <div class="opl" id="opList"></div>
+        </div>
+        <div class="card" style="grid-column:1/-1">
+          <div class="card-h"><h3><span class="ic pk" data-i="mega"></span>Pertanyaan umum (FAQ)</h3><button type="button" class="btn btn-w" id="faqAdd">+ Tambah pertanyaan</button></div>
+          <p class="sub" style="margin-bottom:1rem;color:var(--muted);font-size:.86rem">Tampil di bagian "Pertanyaan Umum" website.</p>
+          <div class="opl" id="faqEd"></div>
         </div>
         <div class="save-bar">
           <div class="msg-err" id="setErr"></div>
@@ -876,11 +894,59 @@ function editArtikel(a) {
   });
 }
 
+
+/* ---------- layanan operasi ---------- */
+const OP_DEF = [
+  { ikon: '🩺', spesialis: 'Spesialis Bedah', nama: 'Bedah Umum', deskripsi: 'Tindakan pembedahan umum setelah pemeriksaan dan konsultasi dengan dokter spesialis bedah.', poin: ['Konsultasi awal di Poli Bedah', 'Perawatan dan kontrol pasca operasi'], poli: 'Poli Bedah', dokter: 'dr. Ridel Torar, Sp.B · dr. Aubrey W. Pallin, Sp.B' },
+  { ikon: '🤱', spesialis: 'Spesialis Kebidanan & Kandungan', nama: 'Operasi Caesar', deskripsi: 'Persalinan melalui operasi (sectio caesarea) sesuai pertimbangan medis dokter kandungan.', poin: ['Pemeriksaan kehamilan & perencanaan persalinan', 'Perawatan ibu dan bayi setelah persalinan, didukung NICU'], poli: 'Poli Kebidanan & Kandungan', dokter: 'dr. Victor F. Moniaga, Sp.OG' },
+  { ikon: '👁️', spesialis: 'Spesialis Mata', nama: 'Operasi Katarak Phaco', deskripsi: 'Operasi katarak dengan metode Phacoemulsification: lensa mata yang keruh dihancurkan dengan gelombang ultrasonik melalui sayatan kecil, lalu diganti lensa tanam.', poin: ['Sayatan kecil, umumnya tanpa jahitan', 'Waktu tindakan relatif singkat', 'Pemulihan penglihatan lebih cepat'], poli: 'Poli Mata', dokter: 'dr. Edmond B. Polii, Sp.M' }];
+let ops = [];
+function drawOps() {
+  $('#opList').innerHTML = ops.map((o, i) => `<div class="opi" data-i="${i}">
+    <h4>Layanan ${i + 1}<button type="button" class="rm" data-rm="${i}">Hapus</button></h4>
+    <div class="g2"><label class="f">Ikon<input data-k="ikon" value="${esc(o.ikon)}" maxlength="4"></label><label class="f">Nama tindakan<input data-k="nama" value="${esc(o.nama)}" maxlength="60"></label></div>
+    <label class="f">Spesialis<input data-k="spesialis" value="${esc(o.spesialis)}" maxlength="60"></label>
+    <label class="f">Deskripsi<textarea data-k="deskripsi" maxlength="300">${esc(o.deskripsi)}</textarea></label>
+    <label class="f">Poin keunggulan <small>satu per baris</small><textarea data-k="poin">${esc((o.poin || []).join('\n'))}</textarea></label>
+    <label class="f">Poli<input data-k="poli" value="${esc(o.poli)}" maxlength="60"></label>
+    <label class="f">Dokter<input data-k="dokter" value="${esc(o.dokter)}" maxlength="140"></label></div>`).join('') || '<p style="color:var(--muted)">Belum ada layanan. Klik "+ Tambah layanan".</p>';
+}
+function readOps() {
+  return [...document.querySelectorAll('#opList .opi')].map(el => {
+    const g = k => el.querySelector(`[data-k="${k}"]`).value.trim();
+    return { ikon: g('ikon') || '🩺', spesialis: g('spesialis'), nama: g('nama'), deskripsi: g('deskripsi'), poin: g('poin').split('\n').map(x => x.trim()).filter(Boolean), poli: g('poli'), dokter: g('dokter') };
+  }).filter(o => o.nama);
+}
+$('#opAdd').onclick = () => { ops = readOps(); ops.push({ ikon: '🩺', spesialis: '', nama: '', deskripsi: '', poin: [], poli: '', dokter: '' }); drawOps(); };
+$('#opList').onclick = e => { const b = e.target.closest('[data-rm]'); if (!b) return; ops = readOps(); ops.splice(+b.dataset.rm, 1); drawOps(); };
+
+
+/* ---------- FAQ ---------- */
+const FAQ_DEF = [
+  { q: 'Apakah IGD buka 24 jam?', a: 'Ya. Instalasi Gawat Darurat siap melayani 24 jam setiap hari, termasuk hari libur.' },
+  { q: 'Bagaimana cara mengetahui jadwal dokter spesialis?', a: 'Jadwal praktik dapat berubah sewaktu-waktu. Silakan hubungi bagian pendaftaran melalui telepon atau datang langsung untuk jadwal terbaru.' },
+  { q: 'Bagaimana cara daftar poli dengan BPJS?', a: 'Peserta BPJS Kesehatan dapat mengambil antrean poliklinik melalui aplikasi Mobile JKN, menu Pendaftaran Pelayanan (Antrean), dengan rujukan dari FKTP atau surat kontrol yang berlaku. Untuk asuransi swasta, silakan tanyakan ke loket pendaftaran.' },
+  { q: 'Apa saja ruang perawatan intensif yang tersedia?', a: 'Tersedia ICU (dengan dan tanpa ventilator), HCU, NICU untuk bayi baru lahir, dan PICU untuk anak.' },
+  { q: 'Kapan jam besuk pasien rawat inap?', a: 'Silakan konfirmasi jam besuk ke bagian informasi rumah sakit agar kenyamanan dan keselamatan pasien tetap terjaga.' }];
+let faq = [];
+function drawFaq() {
+  $('#faqEd').innerHTML = faq.map((f, i) => `<div class="opi"><h4>Pertanyaan ${i + 1}<button type="button" class="rm" data-rmf="${i}">Hapus</button></h4>
+    <label class="f">Pertanyaan<input data-k="q" value="${esc(f.q)}" maxlength="140"></label>
+    <label class="f">Jawaban<textarea data-k="a" maxlength="500">${esc(f.a)}</textarea></label></div>`).join('') || '<p style="color:var(--muted)">Belum ada pertanyaan.</p>';
+}
+function readFaq() {
+  return [...document.querySelectorAll('#faqEd .opi')].map(el => ({ q: el.querySelector('[data-k=q]').value.trim(), a: el.querySelector('[data-k=a]').value.trim() })).filter(f => f.q && f.a);
+}
+$('#faqAdd').onclick = () => { faq = readFaq(); faq.push({ q: '', a: '' }); drawFaq(); };
+$('#faqEd').onclick = e => { const b = e.target.closest('[data-rmf]'); if (!b) return; faq = readFaq(); faq.splice(+b.dataset.rmf, 1); drawFaq(); };
+
 /* ---------- pengaturan ---------- */
 const sf = $('#setForm');
 function fillSettings() {
   ['pengumuman', 'telepon', 'hp', 'email'].forEach(k => sf[k].value = settings[k] || '');
   sf.pengumumanAktif.checked = !!settings.pengumumanAktif; previewAnn();
+  ops = Array.isArray(settings.operasi) && settings.operasi.length ? settings.operasi.map(o => ({ ...o })) : OP_DEF.map(o => ({ ...o })); drawOps();
+  faq = Array.isArray(settings.faq) && settings.faq.length ? settings.faq.map(f => ({ ...f })) : FAQ_DEF.map(f => ({ ...f })); drawFaq();
 }
 function previewAnn() {
   const on = sf.pengumumanAktif.checked && sf.pengumuman.value.trim();
@@ -892,7 +958,7 @@ sf.addEventListener('submit', e => {
   e.preventDefault(); $('#setErr').textContent = '';
   if (!sf.checkValidity()) { sf.reportValidity(); return; }
   if (sf.pengumumanAktif.checked && !sf.pengumuman.value.trim()) return $('#setErr').textContent = 'Isi teks pengumuman atau matikan tampilannya.';
-  const data = { pengumuman: sf.pengumuman.value.trim(), pengumumanAktif: sf.pengumumanAktif.checked, telepon: sf.telepon.value.trim(), hp: sf.hp.value.trim(), email: sf.email.value.trim(), ...stamp() };
+  const data = { pengumuman: sf.pengumuman.value.trim(), pengumumanAktif: sf.pengumumanAktif.checked, telepon: sf.telepon.value.trim(), hp: sf.hp.value.trim(), email: sf.email.value.trim(), operasi: readOps(), faq: readFaq(), ...stamp() };
   busy($('#saveSet'), async () => { try { await store.saveSettings(data); toast('Pengaturan disimpan'); await loadAll(); } catch (ex) { $('#setErr').textContent = ex.message; } });
 });
 $('#resetDemo').onclick = () => confirmBox('Semua data demo di browser ini akan dikembalikan ke awal.', async () => { await store.resetDemo(); toast('Data demo direset'); await loadAll(); });
