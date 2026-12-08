@@ -10,15 +10,15 @@
 <meta property="og:title" content="RS Cantia Tompasobaru">
 <meta property="og:description" content="Melayani dengan kasih dalam profesionalisme. IGD 24 jam, dokter spesialis, rawat inap & perawatan intensif di Minahasa Selatan.">
 <meta property="og:locale" content="id_ID">
-<meta property="og:url" content="https://rscantia.github.io/">
-<meta property="og:image" content="https://rscantia.github.io/logo.png">
+<meta property="og:url" content="https://rs-cantia.web.app/">
+<meta property="og:image" content="https://rs-cantia.web.app/logo.png">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Hospital","name":"RS Cantia Tompasobaru","url":"https://rscantia.github.io/","logo":"https://rscantia.github.io/logo.png","image":"https://rscantia.github.io/logo.png",
+{"@context":"https://schema.org","@type":"Hospital","name":"RS Cantia Tompasobaru","url":"https://rs-cantia.web.app/","logo":"https://rs-cantia.web.app/logo.png","image":"https://rs-cantia.web.app/logo.png",
 "slogan":"Melayani dengan kasih dalam profesionalisme","telephone":["+62-430-2424453","+62-821-9429-0720"],
 "email":"rscantia2014@gmail.com",
 "address":{"@type":"PostalAddress","streetAddress":"Jalan Siswa, Jaga II, Desa Pinaesaan","addressLocality":"Tompasobaru","addressRegion":"Sulawesi Utara","addressCountry":"ID"},
@@ -248,6 +248,7 @@ footer .logo{padding:4px}
 .srow:nth-child(odd){background:var(--sky-soft)}
 .srow b{color:var(--navy)}.srow small{color:var(--muted);display:block}
 .srow .jam{font-weight:700;color:var(--pink-2);white-space:nowrap}
+.srow.off .dr{color:var(--muted);text-decoration:line-through}.srow small.lib{color:#b7791f;font-weight:600}.srow .tp{font-size:.78rem;background:#fff4dc;color:#a46a00;padding:.25rem .6rem;border-radius:8px}
 .empty{text-align:center;padding:2rem 1rem;color:var(--muted);background:var(--sky-soft);border-radius:16px}
 .empty b{display:block;color:var(--navy);margin-bottom:.3rem}
 
@@ -887,7 +888,7 @@ function renderDay(h){
   const rows=JADWAL.filter(j=>j.hari===h);
   if(!JADWAL.length){body.innerHTML=`<div class="empty"><b>Jadwal praktik segera hadir</b>Untuk saat ini, silakan hubungi bagian pendaftaran di ${esc(SET.telepon)} untuk jadwal dokter terbaru.</div>`;return}
   if(!rows.length){body.innerHTML=`<div class="empty"><b>Tidak ada praktik poliklinik hari ${h}</b>IGD tetap buka 24 jam.</div>`;return}
-  body.innerHTML=rows.map(r=>`<div class="srow"><div><b>${esc(r.poli)}</b>${r.catatan?`<small>${esc(r.catatan)}</small>`:''}</div><div class="dr">${esc(r.dokter)}</div><div class="jam">${esc(r.jam)}</div></div>`).join('');
+  body.innerHTML=rows.map(r=>`<div class="srow${r.libur?' off':''}"><div><b>${esc(r.poli)}</b>${r.libur?`<small class="lib">⚠️ ${esc(r.liburKet||'Dokter sedang tidak praktik')}</small>`:r.catatan?`<small>${esc(r.catatan)}</small>`:''}</div><div class="dr">${esc(r.dokter)}</div><div class="jam">${r.libur?'<span class="tp">Tidak praktik</span>':esc(r.jam)}</div></div>`).join('');
 }
 HARI.forEach(h=>{const b=document.createElement('button');b.className='day'+(h===todayName?' today':'');b.dataset.h=h;b.textContent=h.slice(0,3);b.onclick=()=>renderDay(h);daysEl.appendChild(b)});
 renderDay(todayName);
